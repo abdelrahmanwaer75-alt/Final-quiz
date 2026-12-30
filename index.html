@@ -11,17 +11,14 @@
   --blue:#1a73e8;--navy:#14213d;--green:#2e7d32;--greenbg:#e9f5ea;--red:#c62828;--redbg:#fdecea;
 }
 html,body{margin:0;padding:0}
-body{
-  font-family:"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
-  background:var(--bg);color:var(--ink);direction:rtl;line-height:1.65;
-  -webkit-text-size-adjust:100%;
-}
+body{font-family:"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  background:var(--bg);color:var(--ink);direction:rtl;line-height:1.65;-webkit-text-size-adjust:100%}
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 4px rgba(16,32,54,.06)}
 .hwrap{max-width:900px;margin:0 auto;padding:9px 12px}
 h1{font-size:15px;margin:0 0 2px;text-align:center;color:var(--navy)}
 h1 small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:3px;line-height:1.5}
 .bar{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:8px;flex-wrap:wrap}
-select{flex:1 1 210px;max-width:320px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-family:inherit;font-size:13px;color:var(--ink)}
+select{flex:1 1 210px;max-width:340px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-family:inherit;font-size:13px;color:var(--ink)}
 .btn{padding:7px 12px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-family:inherit;font-size:13px;color:var(--ink);transition:.15s}
 .btn:hover{border-color:#b9c6d6;background:#f7f9fc}
 .btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -44,11 +41,9 @@ main{max-width:900px;margin:0 auto;padding:12px 10px 60px}
 .count{font-size:11.5px;color:var(--muted)}
 .qtext{font-size:15.5px;font-weight:700;line-height:1.6;margin:2px 0 11px;direction:ltr;text-align:left}
 .opts{display:flex;flex-direction:column;gap:8px}
-.opt{
-  display:flex;gap:9px;align-items:flex-start;text-align:left;width:100%;direction:ltr;
-  padding:9px 11px;border:1px solid var(--line);background:#fff;border-radius:10px;
-  cursor:pointer;font-size:13.6px;line-height:1.55;transition:.15s;font-family:inherit;color:var(--ink)
-}
+.opt{display:flex;gap:9px;align-items:flex-start;text-align:left;width:100%;direction:ltr;
+  padding:9px 11px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;
+  font-size:13.6px;line-height:1.55;transition:.15s;font-family:inherit;color:var(--ink)}
 .opt:hover:not(.locked){border-color:#9fb6d1;background:#f8fbff}
 .opt .ltr{flex:0 0 24px;height:24px;border-radius:50%;background:#eef2f7;color:#33475b;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
 .opt.chosen-ok,.opt.reveal-ok{border-color:#7cc080;background:var(--greenbg)}
@@ -65,12 +60,26 @@ main{max-width:900px;margin:0 auto;padding:12px 10px 60px}
 .feedback .ans{display:block;margin-bottom:6px;font-size:13.2px}
 .feedback .ans i{direction:ltr;unicode-bidi:embed;font-style:normal;font-weight:700}
 .feedback .why{color:#243447;font-size:13.1px;line-height:1.75}
+pre.code{direction:ltr;text-align:left;background:#0f172a;color:#e6edf7;border-radius:10px;padding:10px 12px;
+  font-family:Consolas,"Courier New",monospace;font-size:12.3px;line-height:1.55;overflow-x:auto;margin:6px 0 10px;white-space:pre}
+.part{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.part:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.ptext{font-size:14.4px;line-height:1.6;direction:ltr;text-align:left;margin:0 0 8px}
+.plabel{display:inline-block;font-size:11.5px;font-weight:700;color:#14508c;background:#eef4fb;border:1px solid #d6e4f7;border-radius:999px;padding:1px 9px;margin-bottom:6px}
+.btn.reveal{font-size:12.5px;padding:6px 12px}
+.ansbox{display:none;margin-top:9px;background:#f4f9f4;border:1px solid #cfe6d2;border-right:5px solid var(--green);border-radius:10px;padding:10px 12px}
+.ansbox.show{display:block}
+.ansbox .alabel{display:block;font-size:11.5px;color:#1f5d23;font-weight:700;margin-bottom:4px}
+.ansbox .atext{font-size:13.4px;line-height:1.7;direction:ltr;text-align:left;white-space:pre-wrap;color:#1b2a1d}
+.ansbox .aexp{display:block;margin-top:7px;font-size:13px;line-height:1.75;color:#243447;direction:rtl;text-align:right;border-top:1px dashed #cfe6d2;padding-top:7px}
 .empty{text-align:center;color:var(--muted);padding:28px 10px}
 footer{max-width:900px;margin:0 auto;padding:0 12px 34px;color:var(--muted);font-size:11.5px;text-align:center;line-height:1.7}
 @media (max-width:560px){
   h1{font-size:13.5px}
   .qtext{font-size:14.6px}
   .opt{font-size:13px;padding:9px 10px}
+  .ptext{font-size:13.6px}
+  pre.code{font-size:11.4px;padding:9px 10px}
   main{padding:10px 7px 50px}
   .sechead{padding:9px 10px}
 }
@@ -80,7 +89,7 @@ footer{max-width:900px;margin:0 auto;padding:0 12px 34px;color:var(--muted);font
 <header>
   <div class="hwrap">
     <h1>فاينل CSE211 — Web Programming
-      <small>مراجعة على مقرر HTML و CSS و JavaScript فقط — 134 سؤال في 8 أقسام، أولها أسئلة الدكتور الفعلية من كويز 1 والميدتيرم</small>
+      <small>228 سؤال في 11 أقسام: الميدتيرم وشيت 1 وشيت 2 بنفس شكل ورقة الدكتور، وبعدهم كويز 1 الأصلي و134 سؤال اختيار من متعدد للمراجعة</small>
     </h1>
     <div class="bar">
       <select id="fSec" aria-label="القسم"></select>
@@ -91,25 +100,971 @@ footer{max-width:900px;margin:0 auto;padding:0 12px 34px;color:var(--muted);font
       <span class="chip ok">صح: <b id="sOk">0</b> من <b id="sTot">0</b></span>
       <span class="chip bad">غلط: <b id="sBad">0</b></span>
       <span class="chip rem">متبقي: <b id="sLeft">0</b></span>
+      <span class="chip rem">شوفت إجابات: <b id="sSeen">0</b> من <b id="sParts">0</b></span>
     </div>
     <div class="progress"><i id="bar"></i></div>
   </div>
 </header>
 
-<main>
-  <div id="host"></div>
-</main>
+<main><div id="host"></div></main>
 
-<footer>
-  صفحة مراجعة شخصية — الأسئلة والشروح مكتوبة على موضوعات المحاضرات واللابس المقررة في الفاينل، ومش أسئلة مسربة من امتحان.
-</footer>
+<footer>صفحة مراجعة شخصية — أسئلة الميدتيرم والشيتين وكويز 1 من ملفات الدكتور نفسه، والباقي أسئلة مراجعة على نفس موضوعات المحاضرات واللابس. مش أسئلة مسربة.</footer>
 
 <script>
 const DATA = [
  {
+  "id": "midterm",
+  "title": "الميدتيرم — Fall 2026 (بنفس شكل الورقة: أسئلة وأجزاء وإجابة الدكتور)",
+  "src": "CSE211 Midterm Exam Fall 2026 - Model Answer (د. عبدالله حسن) — 3 أسئلة × 5 درجات، 60 دقيقة",
+  "written": true,
+  "groups": [
+   {
+    "head": "Question 1 (5 points)",
+    "items": [
+     {
+      "n": "Q1",
+      "t": "Answer all parts.",
+      "parts": [
+       {
+        "l": "أ",
+        "t": "A web browser needs to send an HTTP request to a web server; briefly explain why DNS is important for this communication.",
+        "a": "A web browser has the domain name of the web server but not its IP address. DNS converts the domain name to an IP address so the browser can use this IP address to communicate with the server.",
+        "e": "إجابة الدكتور بالنص. الفكرة: المتصفح مش بيعرف يكلّم غير بعنوان IP، والـDNS هو اللي بيترجم الاسم لعنوان."
+       },
+       {
+        "l": "ب",
+        "t": "A browser received an HTML file that contains an <img> tag. Briefly explain why the browser needs to send a second HTTP request to display the webpage.",
+        "a": "The HTML file is stored on the server, so the first request brings the HTML file. When the browser receives the file it finds the img tag asking to display an image stored at the server, so a second HTTP request is needed to bring the image file.",
+        "e": "إجابة الدكتور بالنص. كل مورد (صورة، CSS، JS) بيتحمّل بطلب منفصل، والـHTML لوحده مش بيجيب الصور."
+       },
+       {
+        "l": "ج",
+        "t": "Why is the TLS protocol currently used for web traffic?",
+        "a": "TLS is used to encrypt HTTP messages, which is important because HTTP messages include sensitive data such as passwords and credit card numbers.",
+        "e": "إجابة الدكتور بالنص. التشفير هو اللي بيمنع أي حد في الطريق يقرأ البيانات."
+       },
+       {
+        "l": "د",
+        "t": "Complete: Currently, the most widely used web browser is …",
+        "a": "Google Chrome.",
+        "e": "إجابة الدكتور في موديل الإجابة. سؤال معرفة عامة بيتكرر في الميدتيرم."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "head": "Question 2 (5 points)",
+    "items": [
+     {
+      "n": "Q2",
+      "t": "Given the following part from an HTML file, answer (a). Then given the CSS rule, answer (b) to (e).",
+      "code": "<ol>\n  <li>HTML<\/li>\n  <li>CSS\n    <ul>\n      <li>Selectors<\/li>\n      <li>Box model<\/li>\n    <\/ul>\n  <\/li>\n<\/ol>\n\nh1 {\n  color: #00FF00\n  font-size: 24px;\n}",
+      "parts": [
+       {
+        "l": "أ",
+        "t": "What will be the output displayed in the browser for the given HTML?",
+        "a": "1. HTML\n2. CSS\n   • Selectors\n   • Box model",
+        "e": "إجابة الدكتور بالنص: القائمة الخارجية <ol> مرقّمة، والداخلية <ul> نقط جوه العنصر التاني."
+       },
+       {
+        "l": "ب",
+        "t": "What is the color specified in the rule for h1 elements?",
+        "a": "Green.",
+        "e": "إجابة الدكتور. #00FF00 معناها أحمر 0، أخضر 255، أزرق 0."
+       },
+       {
+        "l": "ج",
+        "t": "Complete: The same color can be written using RGB as:",
+        "a": "color: RGB(0, 255, 0);",
+        "e": "إجابة الدكتور. FF في الـhex = 255 في العشري."
+       },
+       {
+        "l": "د",
+        "t": "Complete: To change the color in the rule to be grey, we can write:",
+        "a": "color: RGB(65, 65, 65);",
+        "e": "إجابة الدكتور: قيم متساوية في التلات قنوات = رمادي."
+       },
+       {
+        "l": "هـ",
+        "t": "When displaying h1 headers, the styles are not applied as expected. What is wrong with this rule?",
+        "a": "Missing semicolon at the end of the line after setting the value of the color property.",
+        "e": "إجابة الدكتور. من غير ; البراوزر بيعتبر السطرين تصريح واحد غلط وبيتجاهل القاعدة."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "head": "Question 3 (5 points)",
+    "items": [
+     {
+      "n": "Q3",
+      "t": "Given the following HTML and CSS, answer (a) to (e).",
+      "code": "<h1 id=\"title\">Hello<\/h1>\n<p class=\"note\">One<\/p>\n<p>Two<\/p>\n<p class=\"note\">Three<\/p>\n\np { color: green; }\n.note { font-weight: bold; }\n#title { color: red; }",
+      "parts": [
+       {
+        "l": "أ",
+        "t": "Which paragraphs will be green?",
+        "a": "All paragraphs.",
+        "e": "إجابة الدكتور: قاعدة p بتصيب كل الفقرات، ومفيش قاعدة تانية بتغيّر لونهم."
+       },
+       {
+        "l": "ب",
+        "t": "Which paragraphs will be bold?",
+        "a": "Paragraph One and paragraph Three.",
+        "e": "إجابة الدكتور: التخين من .note، والكلاس على الفقرتين دول بس."
+       },
+       {
+        "l": "ج",
+        "t": "What color is the h1?",
+        "a": "Red.",
+        "e": "إجابة الدكتور: #title أقوى في الأولوية من محدد الوسم."
+       },
+       {
+        "l": "د",
+        "t": "Add one line to make all paragraphs displayed with a solid line border.",
+        "a": "p { border-style: solid; }",
+        "e": "إجابة الدكتور بالنص."
+       },
+       {
+        "l": "هـ",
+        "t": "After adding the rule in (d), how can paragraph Two specifically override the rule and be displayed without the border?",
+        "a": "<p style=\"border-style: none;\">Two<\/p>",
+        "e": "إجابة الدكتور: الستايل المضمّن (inline) أقوى من قواعد الملف فبيلغي الحد للفقرة دي بس."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "parts": 14
+ },
+ {
+  "id": "sheet1",
+  "title": "شيت 1 — HTML & CSS (أسئلة الدكتور بنفس شكل الميدتيرم)",
+  "src": "CSE211 - Practice Sheet 1 (المحاضرات 1–4 ولابس 1–3) — Part A و Part B",
+  "written": true,
+  "groups": [
+   {
+    "head": "Part A — HTML",
+    "items": [
+     {
+      "n": "Q1",
+      "t": "Fix the page structure. The page below has at least four errors. Rewrite it correctly.",
+      "code": "<html>\n<head>\n<title>My Page\n<\/head>\n<body>\n<h1>Welcome<\/h2>\n<p>Hello <b>world<\/p><\/b>\n<\/body>\n<\/html>",
+      "parts": [
+       {
+        "a": "<html>\n<head>\n  <title>My Page<\/title>\n<\/head>\n<body>\n  <h1>Welcome<\/h1>\n  <p>Hello <b>world<\/b><\/p>\n<\/body>\n<\/html>",
+        "e": "أربع أخطاء: (1) <title> مش مقفول، (2) <h1> اتقفل بـ<\/h2>، (3) الترتيب المتداخل في <p><b>world<\/p><\/b> غلط — لازم <b> يقفل قبل <\/p>، (4) <\/head> مفيش قبلها <\/title>. القاعدة: كل وسم بيتقفل بترتيب عكسي للفتح (آخر حاجة اتفتحت أول حاجة تتقفل)."
+       }
+      ]
+     },
+     {
+      "n": "Q2",
+      "t": "Fix the image. The image does not show and has no fallback text. Correct the tag so it displays cat.jpg at 300 pixels wide, with the alternative text \"A sleeping cat\". Is cat.jpg an absolute or a relative URL?",
+      "code": "<img source=\"cat.jpg\" width=300px>",
+      "parts": [
+       {
+        "a": "<img src=\"cat.jpg\" alt=\"A sleeping cat\" width=\"300\">",
+        "e": "الـattribute الصح هو src مش source، والـalt ناقص، والـwidth بيتكتب رقم من غير px جوه الـattribute. cat.jpg مسار نسبي (relative) لأنه مش بيبدأ بـhttps:// أو /، ومعناه إن الصورة في نفس فولدر الصفحة."
+       }
+      ]
+     },
+     {
+      "n": "Q3",
+      "t": "Fix the link. This link goes nowhere. Find and fix both mistakes.",
+      "code": "<a link=\"https://www.w3schools.com\">Visit W3Schools<a>",
+      "parts": [
+       {
+        "a": "<a href=\"https://www.w3schools.com\">Visit W3Schools<\/a>",
+        "e": "الخطأ الأول: الـattribute اسمها href مش link. الخطأ التاني: وسم القفل لازم يكون <\/a> مش <a> تاني، وإلا البراوزر بيفتح لينك جديد جوه اللينك."
+       }
+      ]
+     },
+     {
+      "n": "Q4",
+      "t": "Fix the table. The first row should contain header cells, and the table has a structure error. Rewrite it.",
+      "code": "<table>\n<tr>\n<td>Name<\/td><td>Grade<\/td>\n<tr>\n<td>Sara<\/td><td>90<\/td>\n<\/tr>\n<\/table>",
+      "parts": [
+       {
+        "a": "<table border=\"1\">\n  <tr><th>Name<\/th><th>Grade<\/th><\/tr>\n  <tr><td>Sara<\/td><td>90<\/td><\/tr>\n<\/table>",
+        "e": "الصف الأول لازم <th> لأنه صف عناوين، والصف الأول كان مش مقفول بـ<\/tr> فالصفين اتلخبطوا. كل <tr> بيتقفل، وكل صف فيه نفس عدد الخلايا."
+       }
+      ]
+     },
+     {
+      "n": "Q5",
+      "t": "Modify the list. Change this list so the items are numbered, and add a fourth item, \"Deploy\".",
+      "code": "<ul>\n<li>Plan<\/li>\n<li>Design<\/li>\n<li>Develop<\/li>\n<\/ul>",
+      "parts": [
+       {
+        "a": "<ol>\n<li>Plan<\/li>\n<li>Design<\/li>\n<li>Develop<\/li>\n<li>Deploy<\/li>\n<\/ol>",
+        "e": "الترقيم بييجي من <ol> (ordered list) بدل <ul>، والعناصر نفسها بتفضل <li>. إضافة عنصر جديد = سطر <li> إضافي جوه القائمة."
+       }
+      ]
+     },
+     {
+      "n": "Q6",
+      "t": "Modify the paragraph. Using only the style attribute, make this paragraph red text on a yellow background, centered, with a font size of 20px.",
+      "code": "<p>Learning HTML is fun.<\/p>",
+      "parts": [
+       {
+        "a": "<p style=\"color: red; background-color: yellow; text-align: center; font-size: 20px;\">Learning HTML is fun.<\/p>",
+        "e": "أربع خصائص مضمّنة (inline) مفصولة بفاصلة منقوطة: color للنص، background-color للخلفية، text-align للتوسيط، font-size للحجم. لاحظ إن اسم الخاصية background-color مش background بس (وده اللي بيلبّس كتير)."
+       }
+      ]
+     },
+     {
+      "n": "Q7",
+      "t": "Formatting tags. Write the HTML that displays each result below, using the correct formatting element: H₂O (the 2 is lowered), x² (the 2 is raised), $100 $80 (the old price is shown as deleted).",
+      "parts": [
+       {
+        "a": "H<sub>2<\/sub>O<br>\nx<sup>2<\/sup><br>\n<del>$100<\/del> $80",
+        "e": "<sub> بينزّل النص (subscript) و<sup> بيرفعه (superscript)، و<del> بيحط خط في وسط النص المحذوف. دي نفس عيلة الوسوم اللي جت في كويز 1 (sub/sup/del/ins)."
+       }
+      ]
+     },
+     {
+      "n": "Q8",
+      "t": "Colors. Answer in one line each: which color is #FFFFFF? Write black in RGB. In rgba(0, 0, 255, 0.5), what does the 0.5 control? What makes rgb(120, 120, 120) a shade of gray?",
+      "parts": [
+       {
+        "l": "أ",
+        "t": "Which color is #FFFFFF?",
+        "a": "White (أبيض).",
+        "e": "الـhex فيه 6 خانات: أحمر أخضر أزرق. لما التلاتة يبقوا FF (أقصى قيمة) اللون بيبقى أبيض نقي."
+       },
+       {
+        "l": "ب",
+        "t": "Write black in RGB.",
+        "a": "rgb(0, 0, 0)",
+        "e": "الأسود = صفر في التلات قنوات. عكس الأبيض اللي كله 255."
+       },
+       {
+        "l": "ج",
+        "t": "In rgba(0, 0, 255, 0.5), what does 0.5 control?",
+        "a": "الشفافية (alpha): 0.5 يعني نص شفاف.",
+        "e": "القناة الرابعة في rgba من 0 لـ1: 0 شفاف تمامًا و1 معتم تمامًا. هنا الأزرق بيظهر بنص قوته."
+       },
+       {
+        "l": "د",
+        "t": "What makes rgb(120, 120, 120) a shade of gray?",
+        "a": "إن التلات قنوات (أحمر وأخضر وأزرق) ليهم نفس القيمة.",
+        "e": "لما R = G = B اللون بيبقى رمادي، والفرق الوحيد في درجة الفاتح والغامق. لو القيم مختلفة بيبقى فيه صبغة لون."
+       }
+      ]
+     },
+     {
+      "n": "Q9",
+      "t": "Find the CSS errors. The stylesheet below has four syntax errors. Identify each one and write the corrected stylesheet.",
+      "code": "h1 {\n color: blue\n font-size: 24px;\n}\np {\n background-color red;\n text-align: centre;\n}\n.note\n border: 1px solid black;\n}",
+      "parts": [
+       {
+        "a": "h1 {\n  color: blue;\n  font-size: 24px;\n}\np {\n  background-color: red;\n  text-align: center;\n}\n.note {\n  border: 1px solid black;\n}",
+        "e": "الأخطاء: (1) ناقصة فاصلة منقوطة بعد blue، (2) ناقصة نقطتين بعد background-color، (3) centre مكتوبة غلط — الصح center، (4) المحدد .note من غير قوس فتح {. أي خطأ من دول بيلغي القاعدة كلها."
+       }
+      ]
+     },
+     {
+      "n": "Q10",
+      "t": "Fix the link to the stylesheet. The styles in style.css are not applied. Fix the two mistakes.",
+      "code": "<body>\n<link rel=\"stylesheet\" src=\"style.css\">\n<h1>Hello<\/h1>\n<\/body>",
+      "parts": [
+       {
+        "a": "<head>\n  <link rel=\"stylesheet\" href=\"style.css\">\n<\/head>\n<body>\n  <h1>Hello<\/h1>\n<\/body>",
+        "e": "الخطأ الأول: <link> مكانه في <head> مش في <body>. الخطأ التاني: الـattribute اسمها href مش src (src للصور والسكربتات)."
+       }
+      ]
+     },
+     {
+      "n": "Q11",
+      "t": "Predict the result. Use this HTML and CSS to answer the questions below.",
+      "code": "<h1 id=\"title\">Hello<\/h1>\n<p class=\"note\">One<\/p>\n<p>Two<\/p>\n<p class=\"note\">Three<\/p>\n\np { color: green; }\n.note { font-weight: bold; }\n#title { color: red; }",
+      "parts": [
+       {
+        "l": "أ",
+        "t": "Which paragraphs are green?",
+        "a": "كل الفقرات التلاتة.",
+        "e": "قاعدة p بتختار كل عناصر <p>، ومفيش قاعدة تانية بتغيّر لونهم، فاللون الأخضر بيطبق عليهم كلهم."
+       },
+       {
+        "l": "ب",
+        "t": "Which paragraphs are bold?",
+        "a": "One و Three.",
+        "e": "التخين جاي من .note، والكلاس ده موجود على الفقرتين دول بس. Two مفيهاش الكلاس."
+       },
+       {
+        "l": "ج",
+        "t": "What color is the h1?",
+        "a": "Red.",
+        "e": "الـid أقوى في الأولوية (specificity) من محدد الوسم، فـ#title بيكسب قاعدة p لو كانت موجودة."
+       },
+       {
+        "l": "د",
+        "t": "Write one rule that makes only the paragraphs with class note italic.",
+        "a": ".note { font-style: italic; }",
+        "e": "المحدد بالكلاس بيصيب الفقرتين اللي عليهم note بس. font-style: italic هو اللي بيعمل مائل (مش font-weight)."
+       }
+      ]
+     },
+     {
+      "n": "Q12",
+      "t": "Cascading order. mystyle.css contains h1 { color: blue; } and the page is:",
+      "code": "<head>\n  <link rel=\"stylesheet\" href=\"mystyle.css\">\n  <style>\n    h1 { color: green; }\n  <\/style>\n<\/head>\n<body>\n  <h1 style=\"color: orange;\">Title<\/h1>\n<\/body>",
+      "parts": [
+       {
+        "l": "أ",
+        "t": "What color is the h1 and why?",
+        "a": "Orange.",
+        "e": "الستايل المضمّن (inline style) أقوى من كل الملفات والـ<style>، فبيكسب مهما كان ترتيبه."
+       },
+       {
+        "l": "ب",
+        "t": "What color if the inline style were removed?",
+        "a": "Green.",
+        "e": "لو شلنا الـinline، الـ<style> الداخلي والملف الخارجي ليهم نفس الأولوية، واللي بييجي متأخر في الترتيب بيكسب — وهنا <style> بعد <link>."
+       },
+       {
+        "l": "ج",
+        "t": "What color (still without inline) if the <style> block came before the <link>?",
+        "a": "Blue.",
+        "e": "نفس الأولوية، فالأخير في الترتيب بيفوز — والملف الخارجي بقى هو الأخير فبيغلب الـ<style>."
+       }
+      ]
+     },
+     {
+      "n": "Q13",
+      "t": "Copy and paste problem. A student copied this line from a PDF into VS Code, and the text does not turn red. Explain why, and write the corrected line.",
+      "code": "<p style=“color:red”>Hello<\/p>",
+      "parts": [
+       {
+        "a": "<p style=\"color:red\">Hello<\/p>",
+        "e": "العلامات اللي حوالين القيمة علامات تنصيص منحنية (smart quotes “ ”) جاية من الـPDF، والبراوزر مش بيعرفها — لازم علامات تنصيص عادية \" \". ده أشهر خطأ copy/paste في الويب."
+       }
+      ]
+     },
+     {
+      "n": "Q14",
+      "t": "Margin and padding. Use this rule to answer.",
+      "code": "div {\n  margin: 10px 20px 30px 40px;\n  padding: 15px;\n}",
+      "parts": [
+       {
+        "l": "أ",
+        "t": "What is the left margin? What is the bottom margin?",
+        "a": "اليسار 40px، والتحت 30px.",
+        "e": "الترتيب في الاختصار top right bottom left (عقارب الساعة): 10 فوق، 20 يمين، 30 تحت، 40 شمال."
+       },
+       {
+        "l": "ب",
+        "t": "What is the padding on the right side?",
+        "a": "15px.",
+        "e": "قيمة واحدة للـpadding معناها إن الجهات الأربع كلها بنفس القيمة."
+       },
+       {
+        "l": "ج",
+        "t": "In one sentence, what is the difference between margin and padding?",
+        "a": "الـpadding مسافة جوه الحد بين المحتوى والحد، والـmargin مسافة برّه الحد بين العنصر واللي حواليه.",
+        "e": "الـpadding بيوسّع خلفية العنصر، والـmargin بيفصل بين العناصر."
+       },
+       {
+        "l": "د",
+        "t": "Rewrite the margin so top and bottom are 10px and left and right are 20px, using the shortest form.",
+        "a": "margin: 10px 20px;",
+        "e": "قيمتين: الأولى للرأسي (فوق وتحت) والتانية للأفقي (يمين وشمال)."
+       }
+      ]
+     },
+     {
+      "n": "Q15",
+      "t": "Complete the table style. Fill in each blank so the table has single (collapsed) borders, padded cells, zebra rows and a hover effect.",
+      "code": "table { ______: collapse; width: 100%; }\ntd, th {\n  border: ____ solid #ddd;\n  ______: 8px;\n}\ntr:______(even) { background-color: #f2f2f2; }\ntr:______ { background-color: #ddd; }\nth { background-color: #04AA6D; ______: white; }",
+      "parts": [
+       {
+        "a": "table { border-collapse: collapse; }\ntd, th { border: 1px solid #ddd; padding: 8px; }\ntr:nth-child(even) { background-color: #f2f2f2; }\ntr:hover { background-color: #ddd; }\nth { background-color: #04AA6D; color: white; }",
+        "e": "border-collapse بيخلي الحدود خط واحد، padding للفراغ جوه الخلية، :nth-child(even) للصفوف الزوجية (zebra)، :hover لتأثير الماوس، و color للون النص."
+       }
+      ]
+     },
+     {
+      "n": "Q16",
+      "t": "Display and position. Three boxes sit in a row, and the CSS below is applied to the first two.",
+      "code": "<div class=\"a\">A<\/div>\n<div class=\"b\">B<\/div>\n<div class=\"c\">C<\/div>\n\n.a { display: none; }\n.b { visibility: hidden; }",
+      "parts": [
+       {
+        "l": "أ",
+        "t": "Which boxes are visible on the page?",
+        "a": "C بس.",
+        "e": "A متشال من التخطيط خالص و B مخفي، فالظاهر C لوحده."
+       },
+       {
+        "l": "ب",
+        "t": "Which hidden box still takes up space, and which one does not?",
+        "a": "B (visibility: hidden) لسه واخد مكانه، و A (display: none) مش واخد أي مساحة.",
+        "e": "display:none بيشيل العنصر من التخطيط فالعناصر التانية بتقرب، أما visibility:hidden بيخفيه ويسيب فراغ مكانه."
+       },
+       {
+        "l": "ج",
+        "t": "Complete: a menu stays at the top of the screen while the user scrolls — position: ______;",
+        "a": "fixed",
+        "e": "position: fixed بيثبّت العنصر بالنسبة للشاشة (viewport) فبيفضل مكانه وانت بتعمل scroll."
+       },
+       {
+        "l": "د",
+        "t": "Which position value places an element relative to its normal place in the page?",
+        "a": "relative",
+        "e": "relative بيزحزح العنصر عن مكانه الأصلي بـtop/left مع إنه لسه محتفظ بمكانه في التخطيط."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "head": "Part C — Write and read code",
+    "items": [
+     {
+      "n": "Q17",
+      "t": "Read the code. Look at this HTML and answer the questions.",
+      "code": "<ol>\n  <li>HTML<\/li>\n  <li>CSS\n    <ul>\n      <li>Selectors<\/li>\n      <li>Box model<\/li>\n    <\/ul>\n  <\/li>\n<\/ol>",
+      "parts": [
+       {
+        "l": "أ",
+        "t": "How many numbered items does the page show?",
+        "a": "عنصرين مرقّمين: HTML و CSS.",
+        "e": "الترقيم جاي من <ol> الأب، والقائمة الداخلية <ul> نقط مش ترقيم فمش بتزوّد أرقام."
+       },
+       {
+        "l": "ب",
+        "t": "What kind of list is nested inside the CSS item?",
+        "a": "قائمة غير مرتبة (unordered / bulleted) لأنها <ul>.",
+        "e": "<ul> جوه <li> بتعمل قائمة فرعية بنقط تحت العنصر."
+       },
+       {
+        "l": "ج",
+        "t": "What would change if the outer <ol> became a <ul>?",
+        "a": "العنصرين الرئيسيين هيبقوا نقط بدل أرقام، والقائمة الداخلية تفضل نقط زي ما هي.",
+        "e": "نوع القائمة الأب هو اللي بيتحكم في ترقيم المستوى الأول بس."
+       }
+      ]
+     },
+     {
+      "n": "Q18",
+      "t": "Build a profile page. Create two files, profile.html and profile.css, in the same folder: title \"My Profile\" + link to the CSS from the right place, h1 with id=\"name\", image photo.jpg (relative) with alt and width 200, paragraph class=\"bio\" with one word in <strong>, unordered list of three hobbies, table with header row (Subject, Grade) and two data rows, link to https://www.w3schools.com. In the CSS: light blue body background, center the h1 by its id and make it navy, .bio italic 18px with 1px solid gray border and 10px padding, table collapsed borders + 8px cell padding + green header row with white text, hover color on rows.",
+      "parts": [
+       {
+        "a": "profile.html\n<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My Profile<\/title>\n  <link rel=\"stylesheet\" href=\"profile.css\">\n<\/head>\n<body>\n  <h1 id=\"name\">Abdelrahman<\/h1>\n  <img src=\"photo.jpg\" alt=\"My photo\" width=\"200\">\n  <p class=\"bio\">I study <strong>Computer Science<\/strong>.<\/p>\n  <ul><li>Football<\/li><li>Programming<\/li><li>Reading<\/li><\/ul>\n  <table>\n    <tr><th>Subject<\/th><th>Grade<\/th><\/tr>\n    <tr><td>HTML<\/td><td>A<\/td><\/tr>\n    <tr><td>CSS<\/td><td>B<\/td><\/tr>\n  <\/table>\n  <a href=\"https://www.w3schools.com\">W3Schools<\/a>\n<\/body>\n<\/html>\n\nprofile.css\nbody { background-color: lightblue; }\n#name { text-align: center; color: navy; }\n.bio { font-style: italic; font-size: 18px; border: 1px solid gray; padding: 10px; }\ntable { border-collapse: collapse; }\ntd, th { padding: 8px; }\nth { background-color: green; color: white; }\ntr:hover { background-color: #eee; }",
+        "e": "ده سؤال بناء كامل: الـ<link> لازم في الـhead، والـid بيتحدد بالشباك # والكلاس بالنقطة، والجدول محتاج border-collapse عشان يبقى خط واحد، والهوفر بيتكتب :hover. الصورة مسارها نسبي لأنها في نفس الفولدر."
+       }
+      ]
+     },
+     {
+      "n": "Q19",
+      "t": "Debug a page. This page mixes HTML and CSS mistakes. List every mistake you can find (there are at least six), then write the corrected page.",
+      "code": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.card {\n  width: 50%\n  border: 1px solid #ddd;\n  padding: 10px;\n}\n#card1 { color: blue; }\n#card1 { text-align: middle; }\n<\/style>\n<\/head>\n<body>\n<h1>Cards<h1>\n<div class=\"card\" id=\"card1\">\n  <img src=\"logo.png\">\n  <p>First card<\/p>\n<\/div>\n<div class=\"card\" id=\"card1\">\n  <p>Second card<\/p>\n<\/div>\n<\/body>",
+      "parts": [
+       {
+        "a": "الأخطاء: (1) ناقصة ; بعد width: 50%، (2) text-align: middle غلط — الصح center، (3) الـid card1 مكرر على عنصرين والـid لازم يكون فريد، (4) <h1> اتقفل بـ<h1> بدل <\/h1>، (5) <img> من غير alt، (6) الصفحة من غير <title> (ومفيش <\/html> في الأصل).\nالإصلاح: <title>Cards<\/title> في الـhead، ; بعد width، center بدل middle، والخدعة: نخلي التاني id=\"card2\" أو نحوله لكلاس ونستخدم #card1 مرة واحدة.",
+        "e": "نفس أخطاء الشيت: فاصلة منقوطة ناقصة، قيمة مش موجودة (middle)، تكرار id، ووسم قفل غلط. الامتحان بيسأل على النوع ده تحديدًا."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "head": "Part D — Theory (short answers)",
+    "items": [
+     {
+      "n": "Q20",
+      "t": "What is the difference between a webpage and a website?",
+      "parts": [
+       {
+        "a": "الصفحة (webpage) مستند واحد، والموقع (website) مجموعة صفحات مترابطة تحت نفس الدومين.",
+        "e": "الصفحة ليها عنوان واحد، والموقع بيضم صفحات وملفات (صور، CSS) متربطة بلينكات."
+       }
+      ]
+     },
+     {
+      "n": "Q21",
+      "t": "What does a DNS server do, and why do we need it?",
+      "parts": [
+       {
+        "a": "بيحوّل اسم الدومين لعنوان IP، وإحنا محتاجينه لأن المتصفح بيتعامل بالأرقام مش بالأسماء.",
+        "e": "نفس سؤال الميدتيرم: المتصفح عنده الاسم بس، والـDNS بيديه الـIP اللي يعرف يكلّم بيه السيرفر."
+       }
+      ]
+     },
+     {
+      "n": "Q22",
+      "t": "What is the difference between HTTP and HTTPS?",
+      "parts": [
+       {
+        "a": "HTTPS هو HTTP مشفّر بـTLS، فالبيانات (كلمات السر، الكروت) مش بتتبعت كنص مكشوف.",
+        "e": "المنفذ الافتراضي كذلك بيختلف: 80 لـHTTP و443 لـHTTPS."
+       }
+      ]
+     },
+     {
+      "n": "Q23",
+      "t": "Name the four parts of an HTTP message.",
+      "parts": [
+       {
+        "a": "سطر البداية (request/status line)، الهيدرز (headers)، سطر فاضي، والجسم (body).",
+        "e": "الـbody بيبقى فيه البيانات المرسلة أو محتوى الصفحة، والهيدرز فيها معلومات زي Content-Type."
+       }
+      ]
+     },
+     {
+      "n": "Q24",
+      "t": "State the role of HTML, CSS and JavaScript in a webpage, one line each.",
+      "parts": [
+       {
+        "a": "HTML: الهيكل والمحتوى. CSS: الشكل والتنسيق. JavaScript: السلوك والتفاعل.",
+        "e": "نفس سؤال كويز 1 الأول: السلوك (behavior) شغل JavaScript."
+       }
+      ]
+     },
+     {
+      "n": "Q25",
+      "t": "What is the difference between an absolute URL and a relative URL? Which one is better for images inside your own site, and why?",
+      "parts": [
+       {
+        "a": "الـabsolute بيبدأ بالبروتوكول والدومين الكامل، والـrelative مساره بالنسبة لمكان الصفحة. الـrelative أفضل للصور جوه الموقع.",
+        "e": "لأنه بيفضل شغال لو الدومين اتغير أو الموقع اتنقل، وأقصر وأسهل في الصيانة."
+       }
+      ]
+     },
+     {
+      "n": "Q26",
+      "t": "Why is an external CSS file usually better than inline styles?",
+      "parts": [
+       {
+        "a": "لأن ملف واحد بيخدم كل الصفحات، فتعديل واحد بيغيّر الموقع كله، وكمان البراوزر بيكاشه.",
+        "e": "الـinline بيتكرر في كل عنصر وصعب تعديله، وبيخلط الشكل بالمحتوى."
+       }
+      ]
+     },
+     {
+      "n": "Q27",
+      "t": "What is the difference between an id and a class? Which one must be unique?",
+      "parts": [
+       {
+        "a": "الـid بيتكرر مرة واحدة في الصفحة، والـclass ينفع على كذا عنصر. الـid هو اللي لازم يكون فريد.",
+        "e": "عشان كده محدد الـid (#) بيبقى أقوى في الأولوية، والكلاس (.) للتنسيق المتكرر."
+       }
+      ]
+     },
+     {
+      "n": "Q28",
+      "t": "A browser requests the same page twice. How can the browser cache make the second request faster?",
+      "parts": [
+       {
+        "a": "بيخزّن نسخة من الملفات (HTML/CSS/صور) محليًا، فالطلب التاني بيرجع من الكاش بدل ما يروح للسيرفر.",
+        "e": "السرعة بتيجي من تقليل السفر على الشبكة؛ والـheaders زي Cache-Control هي اللي بتحدد مدة الصلاحية."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "parts": 44
+ },
+ {
+  "id": "sheet2",
+  "title": "شيت 2 — CSS و JavaScript (أسئلة الدكتور بنفس شكل الميدتيرم)",
+  "src": "CSE211 Practice Sheet 2 — الأسئلة 1–30 زي ما هي في الشيت",
+  "written": true,
+  "groups": [
+   {
+    "head": "Part A — CSS: الصندوق والتخطيط",
+    "items": [
+     {
+      "n": "Q1",
+      "t": "Given this rule, answer:",
+      "code": "div {\n  width: 300px;\n  height: 100px;\n  padding: 10px 20px;\n  border: 5px solid black;\n  margin: 15px;\n}",
+      "parts": [
+       {
+        "l": "أ",
+        "t": "What are the total width and height of the element?",
+        "a": "العرض 350px والارتفاع 130px.",
+        "e": "في الوضع الافتراضي content-box العرض بيحسب المحتوى بس، فبنجمع padding وborder: العرض = 300 + (20×2) + (5×2) = 350، والارتفاع = 100 + (10×2) + (5×2) = 130."
+       },
+       {
+        "l": "ب",
+        "t": "How much horizontal space does it occupy if you also count the margins?",
+        "a": "380px.",
+        "e": "350 + هامش 15 يمين + 15 شمال = 380. الـmargin مش جزء من العنصر لكنه بياخد مساحة في الصفحة."
+       }
+      ]
+     },
+     {
+      "n": "Q2",
+      "t": "Complete the CSS to create a horizontal navigation bar from a <ul> list, with no bullets and with padding around each link.",
+      "code": "ul { ______________: none; }\nli { display: ______________; }\na  { ______________: 10px; }",
+      "parts": [
+       {
+        "a": "ul { list-style: none; }\nli { display: inline-block; }\na { padding: 10px; }",
+        "e": "list-style: none بيشيل النقط، وdisplay: inline-block بيخلي عناصر القائمة جنب بعضها في سطر واحد مع إنها بتقبل padding، والـpadding بيتحط على اللينك نفسه."
+       },
+       {
+        "l": "ب",
+        "t": "What happens to the menu if you remove the display declaration?",
+        "a": "كل عنصر بيرجع block، فكل لينك يقعد في سطر لوحده والقائمة تبقى رأسية.",
+        "e": "عناصر <li> أصلها block، والـinline-block هو اللي بيحوّلها لصف أفقي."
+       }
+      ]
+     },
+     {
+      "n": "Q3",
+      "t": "The following lines were expected to display two boxes, each 200px wide, but the width has no effect.",
+      "code": "<span style=\"width: 200px; background-color: yellow\">One<\/span>\n<span style=\"width: 200px; background-color: pink\">Two<\/span>",
+      "parts": [
+       {
+        "l": "أ",
+        "t": "Why?",
+        "a": "لأن <span> عنصر inline، والـwidth والـheight بيتجاهلوا على العناصر الـinline.",
+        "e": "الـinline بياخد عرض محتواه بس؛ الخلفية بتظهر بحجم النص مش 200px."
+       },
+       {
+        "l": "ب",
+        "t": "Change one thing so that the width works. How will the position of the boxes change?",
+        "a": "نضيف display: inline-block (أو block) على الـspan.",
+        "e": "مع inline-block العرض بيتطبق والاتنين يفضلوا جنب بعض في نفس السطر؛ مع block هيبقى كل واحد في سطر لوحده."
+       }
+      ]
+     },
+     {
+      "n": "Q4",
+      "t": "A <div> has height: 80px and contains a very long paragraph.",
+      "parts": [
+       {
+        "l": "أ",
+        "t": "Which overflow value adds a scrollbar only when necessary?",
+        "a": "overflow: auto;",
+        "e": "auto بيعرض السكرولبار وقت الحاجة بس، أما scroll فبيظهره دايمًا."
+       },
+       {
+        "l": "ب",
+        "t": "What is the difference between visible and hidden?",
+        "a": "visible بيخلي المحتوى الزيادة يطلع برّه الصندوق، وhidden بيقصّه وبيخفيه.",
+        "e": "في الحالتين المحتوى موجود في الصفحة، الفرق إن hidden بيقص عند حدود الصندوق من غير سكرولبار."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "head": "Part B — JavaScript: أساسيات وقراءة كود",
+    "items": [
+     {
+      "n": "Q5",
+      "t": "The page should show \"Welcome\" as soon as it loads, but it shows \"Hello\". What causes the problem, and how can you fix it?",
+      "code": "<head>\n  <title>Demo<\/title>\n  <script>\n    document.getElementById(\"greeting\").innerHTML = \"Welcome\";\n  <\/script>\n<\/head>\n<body>\n  <h1 id=\"greeting\">Hello<\/h1>\n<\/body>",
+      "parts": [
+       {
+        "a": "السكربت بيشتغل قبل ما عنصر <h1> يتحمّل، فـgetElementById بترجّع null والكود بيفشل. الحل: نحط <script> في آخر الـ<body>، أو نستخدم document.addEventListener(\"DOMContentLoaded\", ...) أو defer.",
+        "e": "ترتيب التنفيذ من فوق لتحت؛ العنصر لسه مش موجود في الـDOM وقت تشغيل السكربت."
+       }
+      ]
+     },
+     {
+      "n": "Q6",
+      "t": "What is the output?",
+      "code": "let a = \"5\";\nlet b = 2;\nconsole.log(a + b);\nconsole.log(Number(a) + b);\nconsole.log(typeof (a + b));",
+      "parts": [
+       {
+        "a": "\"52\"\n7\n\"string\"",
+        "e": "+ مع نص بتعمل دمج (concatenation) فـ\"5\"+2 = \"52\". Number(\"5\") بيحوّلها رقم فبيبقى 7. والناتج الأول نص فـtypeof بيرجّع \"string\"."
+       }
+      ]
+     },
+     {
+      "n": "Q7",
+      "t": "What is the output? Explain the difference between == and ===.",
+      "code": "let x = 10;\nconsole.log(x == \"10\");\nconsole.log(x === \"10\");\nconsole.log(x !== \"10\" && x > 5);\nconsole.log(!(x >= 10) || x === 0);",
+      "parts": [
+       {
+        "a": "true\nfalse\ntrue\nfalse",
+        "e": "== بيحوّل النوع فبيقول true، و=== بيشترط نفس النوع فبيقول false. x !== \"10\" صح (النوع مختلف) و x>5 صح فالاتنين true. في الأخير !(10>=10) = false و x===0 = false فالناتج false."
+       }
+      ]
+     },
+     {
+      "n": "Q8",
+      "t": "What is the output? Which single line should be added to print only Tue?",
+      "code": "let day = 2;\nlet result = \"\";\nswitch (day) {\n  case 1: result += \"Mon \";\n  case 2: result += \"Tue \";\n  case 3: result += \"Wed \";\n  break;\n  default: result += \"Other\";\n}\nconsole.log(result);",
+      "parts": [
+       {
+        "a": "الناتج \"Tue Wed \"، والسطر اللي لازم يتضاف هو break; بعد case 2.",
+        "e": "من غير break التنفيذ بيكمّل (fall-through) في الحالة اللي بعدها لحد ما يلاقي break، فطبّع Tue و Wed."
+       }
+      ]
+     },
+     {
+      "n": "Q9",
+      "t": "This loop should print the even numbers from 2 to 10, but it never stops. Fix it and explain why it never stopped.",
+      "code": "let i = 2;\nwhile (i <= 10) {\n  console.log(i);\n}",
+      "parts": [
+       {
+        "a": "let i = 2;\nwhile (i <= 10) {\n  console.log(i);\n  i += 2;\n}",
+        "e": "الشرط بيفضل صح للأبد لأن i مش بيتغير جوه اللوب، فبيبقى infinite loop. لازم خطوة زيادة (i += 2) عشان نقرب من نهاية الشرط."
+       }
+      ]
+     },
+     {
+      "n": "Q10",
+      "t": "What is the output? What would be printed if this were a while loop with the same condition?",
+      "code": "let i = 10;\ndo {\n  console.log(i);\n  i++;\n} while (i < 5);",
+      "parts": [
+       {
+        "a": "يطبع 10 مرة واحدة. لو كانت while بنفس الشرط (while (i < 5)) مش هيطبع أي حاجة.",
+        "e": "الـdo...while بيعمل البلوك الأول وبعدين يختبر الشرط فبيتنفّذ مرة على الأقل، أما while بيختبر قبل فمش هيدخل أصلًا."
+       }
+      ]
+     },
+     {
+      "n": "Q11",
+      "t": "What is the output?",
+      "code": "for (let i = 1; i <= 8; i++) {\n  if (i % 2 === 0) continue;\n  if (i > 5) break;\n  console.log(i);\n}",
+      "parts": [
+       {
+        "a": "1، 3، 5",
+        "e": "continue بيتخطى الأرقام الزوجية، وbreak بيوقف اللوب أول ما i يبقى أكبر من 5 (عند 7)، فالمطبوع 1 و3 و5 بس."
+       }
+      ]
+     },
+     {
+      "n": "Q12",
+      "t": "What is the output of each console.log?",
+      "code": "let text = \" Web Programming \";\nconsole.log(text.length);\nconsole.log(text.trim().length);\nconsole.log(text.trim().slice(0, 3).toUpperCase());\nconsole.log(text.indexOf(\"Pro\"));",
+      "parts": [
+       {
+        "a": "17\n15\n\"WEB\"\n5",
+        "e": "الطول 17 بالمسافتين، وبعد trim بيبقى 15. slice(0,3) بياخد أول 3 حروف \"Web\" وtoUpperCase بيخليها \"WEB\". indexOf(\"Pro\") على النص الأصلي = 5 لأن فيه مسافة في الأول (المسافة index 0)."
+       }
+      ]
+     },
+     {
+      "n": "Q13",
+      "t": "Complete the code to generate a random integer from 1 to 6.",
+      "code": "let dice = Math.________(Math.________() * ______) + ______;",
+      "parts": [
+       {
+        "a": "let dice = Math.floor(Math.random() * 6) + 1;",
+        "e": "random بترجّع كسر من 0 لأقل من 1، والضرب في 6 بيدينا 0..5.999، وfloor بيقرّب لتحت (0..5)، و+1 بيحوّلها لـ1..6."
+       }
+      ]
+     },
+     {
+      "n": "Q14",
+      "t": "What is the output?",
+      "code": "const nums = [10, 15, 20];\nnums.push(25);\nnums.shift();\nnums.unshift(5);\nnums.pop();\nconsole.log(nums.join(\"-\"));\nconsole.log(nums.indexOf(20));",
+      "parts": [
+       {
+        "a": "\"5-15-20\"\n2",
+        "e": "بعد push: [10,15,20,25]، shift بيشيل الأول: [15,20,25]، unshift بيضيف 5 في الأول: [5,15,20,25]، pop بيشيل الآخر: [5,15,20]. الـjoin بيدي \"5-15-20\" و20 فهرسه 2."
+       }
+      ]
+     },
+     {
+      "n": "Q15",
+      "t": "What is the output? What is the difference between filter() and find()?",
+      "code": "const values = [3, 8, 12, 5, 20];\nconst big = values.filter(n => n > 5);\nconsole.log(big.join(\", \"));\nconsole.log(big.map(n => n * 2).join(\", \"));\nconsole.log(values.find(n => n % 5 === 0));",
+      "parts": [
+       {
+        "a": "\"8, 12, 20\"\n\"16, 24, 40\"\n20",
+        "e": "filter بيرجّع مصفوفة بكل العناصر اللي عدّت الاختبار، وfind بيرجّع أول عنصر مطابق بس (أو undefined). هنا أول رقم يقبل القسمة على 5 هو 20."
+       }
+      ]
+     },
+     {
+      "n": "Q16",
+      "t": "Which line causes an error? What is printed before it, and why?",
+      "code": "if (true) {\n  var a = 1;\n  let b = 2;\n}\nconsole.log(a);\nconsole.log(b);",
+      "parts": [
+       {
+        "a": "بيطبع 1، وبعدها السطر console.log(b) بيرمي ReferenceError.",
+        "e": "var نطاقه الدالة كلها فبيتسرب برّه البلوك، أما let محصور في البلوك { } فمش موجود برّه."
+       }
+      ]
+     },
+     {
+      "n": "Q17",
+      "t": "What happens at each of the lines marked 1, 2 and 3? Explain using hoisting.",
+      "code": "console.log(x);   // 1\nsayHi();          // 2\ngreet();          // 3\nvar x = 5;\nfunction sayHi() { console.log(\"Hi\"); }\nconst greet = () => console.log(\"Hello\");",
+      "parts": [
+       {
+        "a": "1) بيطبع undefined (مش خطأ). 2) بيطبع \"Hi\" عادي. 3) ReferenceError: Cannot access 'greet' before initialization.",
+        "e": "var بيتعملها hoisting بقيمة undefined، وتعريف الدالة function بيتعملها hoisting كامل فبتشتغل قبل سطرها. أما const/let فبيترفعوا لكن في منطقة ممنوعة (TDZ) لحد سطر التعريف."
+       }
+      ]
+     },
+     {
+      "n": "Q18",
+      "t": "Which line causes an error? Why is the other change allowed?",
+      "code": "const student = { name: \"Ali\" };\nstudent.name = \"Omar\";\nstudent = { name: \"Sara\" };",
+      "parts": [
+       {
+        "a": "السطر التالت هو اللي بيرمي TypeError.",
+        "e": "const بيمنع إعادة الإسناد (reassignment) مش تعديل محتوى الكائن؛ تغيير خاصية name مسموح لأن الكائن نفسه لسه هو هو."
+       }
+      ]
+     },
+     {
+      "n": "Q19",
+      "t": "What is the output? Why is \"Done\" never printed?",
+      "code": "function total(price, qty = 2) {\n  return price * qty;\n  console.log(\"Done\");\n}\nconsole.log(total(10));\nconsole.log(total(10, 5));",
+      "parts": [
+       {
+        "a": "20\n50",
+        "e": "\"Done\" مش بيطبع لأن أي كود بعد return مش بيتنفّذ (unreachable code). والقيمة الافتراضية qty = 2 بتشتغل لما نبعت باراميتر واحد بس."
+       }
+      ]
+     },
+     {
+      "n": "Q20",
+      "t": "Complete the arrow function so that the output is true then false.",
+      "code": "const isEven = ______ => n ______ 2 === ______;\nconsole.log(isEven(8));\nconsole.log(isEven(7));",
+      "parts": [
+       {
+        "a": "const isEven = n => n % 2 === 0;",
+        "e": "الـarrow function بباراميتر واحد ممكن تتكتب من غير أقواس، وبيرجّع التعبير تلقائيًا من غير return. % 2 === 0 بيختبر الزوجي."
+       }
+      ]
+     },
+     {
+      "n": "Q21",
+      "t": "This code produces an error. Correct it and explain the role of the missing keyword.",
+      "code": "const person = {\n  firstName: \"Mona\",\n  lastName: \"Adel\",\n  fullName: function() {\n    return firstName + \" \" + lastName;\n  }\n};\nconsole.log(person.fullName());",
+      "parts": [
+       {
+        "a": "return this.firstName + \" \" + this.lastName;",
+        "e": "جوه دالة الكائن لازم this عشان توصل لخصائص الكائن؛ من غيرها الأسماء مش معرّفة في النطاق فبيطلع ReferenceError."
+       }
+      ]
+     },
+     {
+      "n": "Q22",
+      "t": "What is the output? What changes if you write { ...update, ...student } instead?",
+      "code": "const student = { name: \"Ali\", grade: 70 };\nconst update = { grade: 90, city: \"Cairo\" };\nconst merged = { ...student, ...update };\nconst { name, grade } = merged;\nconsole.log(name, grade);\nconsole.log(student.grade);",
+      "parts": [
+       {
+        "a": "Ali 90\n70",
+        "e": "الـspread بيدمج، واللي بييجي بعد بيكسب عند تكرار نفس المفتاح فـgrade بقت 90، والكائن الأصلي مااتغيّرش. لو عكسنا الترتيب ({...update, ...student}) تبقى grade = 70 لأن student بقى آخر واحد."
+       }
+      ]
+     },
+     {
+      "n": "Q23",
+      "t": "JSON.parse() fails on this string.",
+      "code": "const text = '{name: \"Ali\", \"age\": 20}';\nconst obj = JSON.parse(text);",
+      "parts": [
+       {
+        "l": "أ",
+        "t": "Correct the string.",
+        "a": "const text = '{\"name\": \"Ali\", \"age\": 20}';",
+        "e": "JSON بيشترط علامات تنصيص مزدوجة حوالين أسماء المفاتيح كلها؛ name من غيرها هو سبب الفشل."
+       },
+       {
+        "l": "ب",
+        "t": "Which method converts the object back to a string?",
+        "a": "JSON.stringify(obj)",
+        "e": "parse بتحوّل نص لكائن، وstringify بتعمل العكس."
+       }
+      ]
+     },
+     {
+      "n": "Q24",
+      "t": "Each line inside the script has one mistake. Correct the three lines.",
+      "code": "document.getElementById(\"#intro\").innerHTML = \"Start\";\ndocument.querySelector(\"note\").innerHTML = \"Read this\";\ndocument.getElementById(\"intro\").style.font-size = \"30px\";",
+      "parts": [
+       {
+        "a": "document.getElementById(\"intro\").innerHTML = \"Start\";\ndocument.querySelector(\".note\").innerHTML = \"Read this\";\ndocument.getElementById(\"intro\").style.fontSize = \"30px\";",
+        "e": "getElementById بتاخد الاسم من غير #، والكلاس في querySelector بيتكتب بـ.، وخصائص CSS اللي فيها شرطة بتتحول لـcamelCase في style (font-size → fontSize)."
+       }
+      ]
+     },
+     {
+      "n": "Q25",
+      "t": "What items will the list show after this code runs?",
+      "code": "<ul id=\"list\">\n  <li id=\"first\">HTML<\/li>\n  <li>CSS<\/li>\n<\/ul>\n<script>\n  let li = document.createElement(\"li\");\n  li.innerHTML = \"JavaScript\";\n  document.getElementById(\"list\").appendChild(li);\n  document.getElementById(\"first\").remove();\n<\/script>",
+      "parts": [
+       {
+        "a": "CSS ثم JavaScript.",
+        "e": "createElement بتعمل العنصر في الذاكرة، وappendChild بتحطه في آخر القائمة، وremove بتحذف HTML من الصفحة."
+       }
+      ]
+     },
+     {
+      "n": "Q26",
+      "t": "\"Hello\" should appear only after a click, but it appears as soon as the page loads. Find and correct the two mistakes in the last line.",
+      "code": "document.getElementById(\"btn\").addEventListener(\"onclick\", show());",
+      "parts": [
+       {
+        "a": "document.getElementById(\"btn\").addEventListener(\"click\", show);",
+        "e": "الخطأ الأول: اسم الحدث \"click\" مش \"onclick\". الخطأ التاني: بنبعت الدالة نفسها show من غير أقواس؛ show() بتشغّلها فورًا وبتحط ناتجها مكان المستمع."
+       }
+      ]
+     },
+     {
+      "n": "Q27",
+      "t": "The function below validates a number.",
+      "code": "function check(x) {\n  if (isNaN(x) || x < 1 || x > 10) {\n    return \"Input not valid\";\n  }\n  return \"Input OK\";\n}",
+      "parts": [
+       {
+        "l": "أ",
+        "t": "What does it return for \"abc\", \"10\" and \"\"?",
+        "a": "\"abc\" → \"Input not valid\"، \"10\" → \"Input OK\"، \"\" → \"Input not valid\".",
+        "e": "isNaN(\"abc\") صح فبيرفضه. \"10\" بيتحول لرقم 10 فبينجح. النص الفاضي بيتحول لـ0 و0 < 1 فبيرفضه من شرط المقارنة مش من isNaN."
+       },
+       {
+        "l": "ب",
+        "t": "Which part of the condition rejects the empty string, and why?",
+        "a": "الجزء x < 1.",
+        "e": "لأن Number(\"\") = 0، وisNaN(\"\") بترجّع false، فالرفض جاي من إن 0 أصغر من 1."
+       }
+      ]
+     },
+     {
+      "n": "Q28",
+      "t": "The user enters 3 and 4, but the output shows 34. Why does this happen? Rewrite only the lines that need to change.",
+      "code": "function add() {\n  let a = document.getElementById(\"num1\").value;\n  let b = document.getElementById(\"num2\").value;\n  document.getElementById(\"result\").innerHTML = a + b;\n}",
+      "parts": [
+       {
+        "a": "let a = Number(document.getElementById(\"num1\").value);\nlet b = Number(document.getElementById(\"num2\").value);\n// ثم: innerHTML = a + b;",
+        "e": "قيمة الحقل (value) دايمًا نص، و+ مع النصوص بتعمل دمج فبيطلع \"34\" بدل 7. التحويل بـNumber أو parseInt بيحل المشكلة."
+       }
+      ]
+     },
+     {
+      "n": "Q29",
+      "t": "Complete the code so that the form is not submitted when the name is empty.",
+      "code": "<form onsubmit=\"________ validateForm()\">\n  <input type=\"text\" id=\"fname\">\n  <input type=\"submit\" value=\"Submit\">\n<\/form>\n<script>\nfunction validateForm() {\n  let x = document.getElementById(\"fname\").________;\n  if (x === \"\") {\n    return ________;\n  }\n  return true;\n}\n<\/script>",
+      "parts": [
+       {
+        "a": "onsubmit=\"return validateForm()\" — والفراغات: value — و return false;",
+        "e": "لازم return قبل استدعاء الدالة عشان القيمة false توصل للفورم فيمنع الإرسال، وقيمة الحقل بتتقرأ من value."
+       }
+      ]
+     },
+     {
+      "n": "Q30",
+      "t": "Give two advantages of putting JavaScript in an external file.",
+      "parts": [
+       {
+        "a": "إعادة الاستخدام على كل الصفحات، والكاش بيخلي التحميل أسرع؛ وكمان فصل الكود عن المحتوى بيسهّل الصيانة.",
+        "e": "أي اتنين من دول كفاية في الامتحان: reuse، caching، separation of concerns، وتنظيم الكود."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "parts": 36
+ },
+ {
   "id": "doctor",
-  "title": "أسئلة الدكتور الفعلية — كويز 1 (موديلات A / B / C) والميدتيرم",
-  "src": "CSE211_Quiz 1_Model A/B/C + إجاباتها، وCSE211 Midterm Exam Fall 2026 - Model Answer (د. عبدالله حسن)",
+  "title": "كويز 1 — أسئلة الدكتور الأصلية (اختيار من متعدد)",
+  "src": "CSE211_Quiz 1_Model A/B/C وإجاباتها — نفس صيغة الكويز الأصلية",
   "questions": [
    {
     "q": "A button on a web page must show a message when the user clicks it. Which core web technology is responsible for this behavior?",
@@ -1647,21 +2602,23 @@ const DATA = [
 ];
 const LETTERS = ['A','B','C','D'];
 const $ = (id) => document.getElementById(id);
-const state = { sec:'all', answers:{}, shuffle:false, order:null };
+const state = { sec:'all', answers:{}, seen:{}, shuffle:false };
 
-function allQuestions(){
+function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function mcqAll(){
   const out = [];
-  DATA.forEach(s => s.questions.forEach(q => out.push({s, q})));
+  DATA.forEach(s => { if (!s.written) s.questions.forEach(q => out.push({s, q})); });
   return out;
 }
-function currentSet(){
-  const set = state.sec === 'all'
-    ? DATA.map(s => ({s, qs: s.questions.slice()}))
-    : DATA.filter(s => s.id === state.sec).map(s => ({s, qs: s.questions.slice()}));
-  if (state.shuffle) set.forEach(g => { for (let i = g.qs.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [g.qs[i], g.qs[j]] = [g.qs[j], g.qs[i]]; } });
-  return set;
+function partsAll(){
+  const out = [];
+  DATA.forEach(s => { if (s.written) s.groups.forEach(g => g.items.forEach(it => (it.parts||[]).forEach((p, k) => out.push({s, g, it, p, k})))); });
+  return out;
 }
-function totalOf(set){ return set.reduce((n, g) => n + g.qs.length, 0); }
+function activeSections(){
+  return state.sec === 'all' ? DATA : DATA.filter(s => s.id === state.sec);
+}
 
 function optHtml(q, j, ans){
   let cls = 'opt';
@@ -1674,117 +2631,158 @@ function optHtml(q, j, ans){
   return '<button type="button" class="' + cls + '" data-j="' + j + '">' +
     '<span class="ltr">' + LETTERS[j] + '</span><span>' + esc(q.o[j]) + '</span></button>';
 }
-function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-
-function cardHtml(s, q, num, total){
-  const ans = state.answers[s.id + '|' + q.q];
-  const opts = q.o.map((_, j) => optHtml(q, j, ans)).join('');
-  return '<div class="card qcard" data-key="' + esc(s.id + '|' + q.q) + '">' +
+function mcqCard(s, q, num, total){
+  const key = s.id + '|' + q.q;
+  const ans = state.answers[key];
+  return '<div class="card qcard" data-key="' + esc(key) + '">' +
     '<div class="meta"><span class="tag">' + esc(s.title) + '</span>' +
     '<span class="count">سؤال ' + num + ' من ' + total + '</span></div>' +
     '<div class="qtext">' + esc(q.q) + '</div>' +
-    '<div class="opts">' + opts + '</div>' +
+    '<div class="opts">' + q.o.map((_, j) => optHtml(q, j, ans)).join('') + '</div>' +
     '<div class="feedback"></div></div>';
 }
-function feedbackHtml(q, ans){
+function fbHtml(q, ans){
   const ok = ans.chosen === q.c;
   return '<b class="head">' + (ok ? 'إجابة صحيحة' : 'إجابة غلط') + '</b>' +
     '<span class="ans">الإجابة الصحيحة: <i>' + LETTERS[q.c] + ') ' + esc(q.o[q.c]) + '</i></span>' +
     '<span class="why">' + esc(q.e) + '</span>';
 }
-function bind(card, q){
-  const sId = card.dataset.key.split('|')[0];
-  const ans = state.answers[card.dataset.key];
-  const fb = card.querySelector('.feedback');
-  card.querySelectorAll('.opt').forEach(btn => {
+function writtenCard(s, g, it, idx, total){
+  let html = '<div class="card wcard">' +
+    '<div class="meta"><span class="tag">' + esc(it.n) + '</span>' +
+    '<span class="count">سؤال ' + idx + ' من ' + total + ' — ' + esc(g.head) + '</span></div>' +
+    '<div class="qtext">' + esc(it.t) + '</div>';
+  if (it.code) html += '<pre class="code">' + esc(it.code) + '</pre>';
+  (it.parts || []).forEach((p, k) => {
+    const key = s.id + '|' + it.n + '|' + k;
+    const seen = state.seen[key];
+    html += '<div class="part">' +
+      (p.l ? '<span class="plabel">' + esc(p.l) + '</span>' : '') +
+      (p.t ? '<div class="ptext">' + esc(p.t) + '</div>' : '') +
+      '<button type="button" class="btn reveal" data-key="' + esc(key) + '">' + (seen ? 'الإجابة ظاهرة' : 'شوف إجابة الدكتور') + '</button>' +
+      '<div class="ansbox' + (seen ? ' show' : '') + '"><span class="alabel">الإجابة النموذجية</span>' +
+      '<span class="atext">' + esc(p.a) + '</span>' +
+      (p.e ? '<span class="aexp">' + esc(p.e) + '</span>' : '') +
+      '</div></div>';
+  });
+  return html + '</div>';
+}
+
+function render(){
+  const secs = activeSections();
+  const host = $('host');
+  let html = '';
+  let mcqNum = 0, wIdx = 0;
+  const mcqTotalShown = secs.reduce((n, s) => n + (s.written ? 0 : s.questions.length), 0);
+  const wTotalShown = secs.reduce((n, s) => n + (s.written ? s.groups.reduce((m, g) => m + g.items.length, 0) : 0), 0);
+  secs.forEach(s => {
+    const sub = s.written ? (s.parts + ' جزء بإجابة') : (s.questions.length + ' سؤال');
+    html += '<div class="sechead"><h2>' + esc(s.title) + '</h2><span>' + esc(s.src) + ' — ' + sub + '</span></div>';
+    if (s.written){
+      s.groups.forEach(g => {
+        html += '<div class="cards">';
+        g.items.forEach(it => { wIdx++; html += writtenCard(s, g, it, wIdx, wTotalShown); });
+        html += '</div>';
+      });
+    } else {
+      const qs = s.questions.slice();
+      if (state.shuffle){ for (let i = qs.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [qs[i], qs[j]] = [qs[j], qs[i]]; } }
+      html += '<div class="cards">';
+      qs.forEach(q => { mcqNum++; html += mcqCard(s, q, mcqNum, mcqTotalShown); });
+      html += '</div>';
+    }
+  });
+  if (!secs.length) html = '<div class="card"><div class="empty">مفيش أسئلة في القسم ده.</div></div>';
+  host.innerHTML = html;
+
+  host.querySelectorAll('.qcard').forEach(card => {
+    const key = card.dataset.key;
+    const s = DATA.find(x => key.startsWith(x.id + '|'));
+    const q = s.questions.find(x => x.q === key.slice(s.id.length + 1));
+    const fb = card.querySelector('.feedback');
+    const ans = state.answers[key];
+    card.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (state.answers[key]) return;
+        state.answers[key] = {chosen: Number(btn.dataset.j)};
+        save();
+        card.querySelectorAll('.opt').forEach((b, j) => {
+          let cls = 'opt locked';
+          if (j === q.c) cls += ' reveal-ok';
+          else if (j === state.answers[key].chosen) cls += ' chosen-bad';
+          else cls += ' dim';
+          b.className = cls;
+        });
+        fb.className = 'feedback show ' + (state.answers[key].chosen === q.c ? 'ok' : 'bad');
+        fb.innerHTML = fbHtml(q, state.answers[key]);
+        paintScore();
+      });
+    });
+    if (ans){ fb.className = 'feedback show ' + (ans.chosen === q.c ? 'ok' : 'bad'); fb.innerHTML = fbHtml(q, ans); }
+  });
+
+  host.querySelectorAll('.btn.reveal').forEach(btn => {
     btn.addEventListener('click', () => {
-      if (state.answers[card.dataset.key]) return;
-      state.answers[card.dataset.key] = {chosen: Number(btn.dataset.j)};
+      const key = btn.dataset.key;
+      state.seen[key] = true;
       save();
-      repaintCard(card, q);
+      const box = btn.nextElementSibling;
+      if (box) box.classList.add('show');
+      btn.textContent = 'الإجابة ظاهرة';
       paintScore();
     });
   });
-  if (ans){
-    fb.className = 'feedback show ' + (ans.chosen === q.c ? 'ok' : 'bad');
-    fb.innerHTML = feedbackHtml(q, ans);
-  }
-}
-function repaintCard(card, q){
-  const ans = state.answers[card.dataset.key];
-  card.querySelectorAll('.opt').forEach((btn, j) => {
-    let cls = 'opt';
-    if (ans){
-      cls += ' locked';
-      if (j === q.c) cls += ' reveal-ok';
-      else if (j === ans.chosen) cls += ' chosen-bad';
-      else cls += ' dim';
-    }
-    btn.className = cls;
-  });
-  const fb = card.querySelector('.feedback');
-  if (ans){ fb.className = 'feedback show ' + (ans.chosen === q.c ? 'ok' : 'bad'); fb.innerHTML = feedbackHtml(q, ans); }
-}
-function render(){
-  const set = currentSet();
-  const total = totalOf(set);
-  const host = $('host');
-  if (!total){ host.innerHTML = '<div class="card"><div class="empty">مفيش أسئلة في القسم ده.</div></div>'; paintScore(); return; }
-  let html = '', num = 0;
-  set.forEach(g => {
-    html += '<div class="sechead"><h2>' + esc(g.s.title) + '</h2><span>' + esc(g.s.src) + ' — ' + g.qs.length + ' سؤال</span></div>';
-    html += '<div class="cards">';
-    g.qs.forEach(q => { num++; html += cardHtml(g.s, q, num, total); });
-    html += '</div>';
-  });
-  host.innerHTML = html;
-  let idx = 0;
-  const flat = [];
-  set.forEach(g => g.qs.forEach(q => flat.push({s: g.s, q})));
-  host.querySelectorAll('.qcard').forEach(card => { bind(card, flat[idx].q); idx++; });
   paintScore();
 }
+
 function paintScore(){
-  const flat = allQuestions();
+  const mcq = mcqAll();
   let ok = 0, bad = 0;
-  flat.forEach(({s, q}) => {
+  mcq.forEach(({s, q}) => {
     const a = state.answers[s.id + '|' + q.q];
     if (!a) return;
     if (a.chosen === q.c) ok++; else bad++;
   });
-  const tot = flat.length, done = ok + bad;
+  const tot = mcq.length, done = ok + bad;
   $('sOk').textContent = ok; $('sBad').textContent = bad;
   $('sTot').textContent = tot; $('sLeft').textContent = tot - done;
-  $('bar').style.width = (tot ? (done / tot * 100) : 0) + '%';
+  const parts = partsAll();
+  const seen = parts.filter(x => state.seen[x.s.id + '|' + x.it.n + '|' + x.k]).length;
+  $('sSeen').textContent = seen; $('sParts').textContent = parts.length;
+  const all = tot + parts.length;
+  const allDone = done + seen;
+  $('bar').style.width = (all ? (allDone / all * 100) : 0) + '%';
 }
-function save(){
-  try { localStorage.setItem('cse211-final-quiz', JSON.stringify(state.answers)); } catch (e) {}
-}
+function save(){ try { localStorage.setItem('cse211-final-quiz', JSON.stringify({a:state.answers, s:state.seen})); } catch(e){} }
 function load(){
   try {
     const raw = localStorage.getItem('cse211-final-quiz');
-    if (raw) state.answers = JSON.parse(raw) || {};
-  } catch (e) { state.answers = {}; }
+    if (!raw) return;
+    const o = JSON.parse(raw);
+    if (o && typeof o === 'object' && (o.a || o.s)) { state.answers = o.a || {}; state.seen = o.s || {}; }
+    else if (o && typeof o === 'object') { state.answers = o; }
+  } catch(e){ state.answers = {}; state.seen = {}; }
 }
 function buildFilter(){
   const sel = $('fSec');
-  let html = '<option value="all">كل الأقسام (' + allQuestions().length + ' سؤال)</option>';
-  DATA.forEach(s => { html += '<option value="' + s.id + '">' + esc(s.title) + ' (' + s.n + ')</option>'; });
+  let html = '<option value="all">كل الأقسام</option>';
+  DATA.forEach(s => {
+    const sub = s.written ? (s.parts + ' جزء') : (s.n + ' سؤال');
+    html += '<option value="' + s.id + '">' + esc(s.title) + ' (' + sub + ')</option>';
+  });
   sel.innerHTML = html;
-  sel.addEventListener('change', e => { state.sec = e.target.value; render(); window.scrollTo(0, 0); });
+  sel.addEventListener('change', e => { state.sec = e.target.value; render(); window.scrollTo(0,0); });
 }
 $('btnShuffle').addEventListener('click', () => {
   state.shuffle = !state.shuffle;
   $('btnShuffle').textContent = state.shuffle ? 'ترتيب أصلي' : 'ترتيب عشوائي';
-  render(); window.scrollTo(0, 0);
+  render(); window.scrollTo(0,0);
 });
 $('btnReset').addEventListener('click', () => {
-  if (!confirm('تحب تمسح كل الإجابات وتبدأ من جديد؟')) return;
-  state.answers = {}; save(); render();
+  if (!confirm('تحب تمسح كل الإجابات والإجابات اللي شوفتها وتبدأ من جديد؟')) return;
+  state.answers = {}; state.seen = {}; save(); render();
 });
-load();
-buildFilter();
-render();
+load(); buildFilter(); render();
 </script>
 </body>
 </html>
