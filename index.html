@@ -80,7 +80,7 @@ footer{max-width:900px;margin:0 auto;padding:0 12px 34px;color:var(--muted);font
 <header>
   <div class="hwrap">
     <h1>فاينل CSE211 — Web Programming
-      <small>مراجعة على مقرر HTML و CSS و JavaScript فقط (المحاضرات 2–9 ولاب 2 و3 و5 و6) — 113 سؤال في 7 أقسام</small>
+      <small>مراجعة على مقرر HTML و CSS و JavaScript فقط — 134 سؤال في 8 أقسام، أولها أسئلة الدكتور الفعلية من كويز 1 والميدتيرم</small>
     </h1>
     <div class="bar">
       <select id="fSec" aria-label="القسم"></select>
@@ -106,6 +106,245 @@ footer{max-width:900px;margin:0 auto;padding:0 12px 34px;color:var(--muted);font
 
 <script>
 const DATA = [
+ {
+  "id": "doctor",
+  "title": "أسئلة الدكتور الفعلية — كويز 1 (موديلات A / B / C) والميدتيرم",
+  "src": "CSE211_Quiz 1_Model A/B/C + إجاباتها، وCSE211 Midterm Exam Fall 2026 - Model Answer (د. عبدالله حسن)",
+  "questions": [
+   {
+    "q": "A button on a web page must show a message when the user clicks it. Which core web technology is responsible for this behavior?",
+    "o": [
+     "HTML",
+     "CSS",
+     "JavaScript",
+     "MySQL"
+    ],
+    "c": 2,
+    "e": "سؤال من كويز 1 (موديل A)، ومفتاح تصحيح الدكتور: C) JavaScript. السلوك (behavior) والتفاعل مع ضغطة المستخدم شغل JavaScript، لأنها اللغة اللي بتتنفّذ جوه البراوزر وتتعامل مع الأحداث (events) زي click. HTML مسؤولة عن هيكل المحتوى (structure) بس ومفيش فيها منطق، و CSS مسؤولة عن الشكل (presentation)، و MySQL قاعدة بيانات على السيرفر ومش ليها علاقة بسلوك زرار في صفحة."
+   },
+   {
+    "q": "Which CSS rule selects ONLY the element that has id=\"p20\"?",
+    "o": [
+     ".p20 { font-weight: bold; }",
+     "p20 { font-weight: bold; }",
+     "p { font-weight: bold; }",
+     "#p20 { font-weight: bold; }"
+    ],
+    "c": 3,
+    "e": "سؤال متكرر في كويز 1 (موديل A و B و C) ومفتاح الدكتور دايمًا D) #p20. الشباك (#) هو محدد الـid، والـid فريد في الصفحة فبيصيب عنصر واحد بس. النقطة (.) بتختار بالـclass فـ.p20 كانت هتصيب كل عناصر class=\"p20\". p20 من غير علامة بتختار وسوم اسمها p20 (مش موجودة). p لوحدها بتختار كل فقرات الصفحة، وده عكس المطلوب."
+   },
+   {
+    "q": "Which tag contains the text shown in the browser tab and must be placed inside the <head> tag?",
+    "o": [
+     "<title>",
+     "<body>",
+     "<h1>",
+     "<html>"
+    ],
+    "c": 0,
+    "e": "من كويز 1 (موديل A، ومفتاحه A)، ونفس الفكرة جت في موديل B بصيغة «فين مكان <title>؟» وإجابتها Inside the <head>. الـ<title> هو اللي بيظهر في تاب البراوزر وجوه <head>. <body> بيحتوي المحتوى الظاهر في الصفحة نفسها، و<h1> عنوان ظاهر جوه الصفحة، و<html> هو الجذر اللي بيغلّف كل حاجة."
+   },
+   {
+    "q": "Which CSS rule styles every element that has class=\"large\"?",
+    "o": [
+     "#large { font-size: 16px; }",
+     ".large { font-size: 16px; }",
+     "large { font-size: 16px; }",
+     "<large> { font-size: 16px; }"
+    ],
+    "c": 1,
+    "e": "من كويز 1 (موديل A)، ومفتاح الدكتور B) .large. النقطة بتختار بالـclass، والكلاس ينفع يتكرر على كذا عنصر فبتصيبهم كلهم. #large بتختار عنصر واحد بالـid مش الكلاس. large من غير علامة بتختار وسوم اسمها large. <large> صيغة مش صحيحة في CSS أصلًا (الوسوم مش بتتكتب بالأقواس الزاوية في المحددات)."
+   },
+   {
+    "q": "Which pair of tags shows deleted text and inserted text, respectively?",
+    "o": [
+     "<ins> and <del>",
+     "<sub> and <sup>",
+     "<del> and <ins>",
+     "<b> and <i>"
+    ],
+    "c": 2,
+    "e": "من كويز 1 (موديل A)، ومفتاح الدكتور C) <del> and <ins>. الترتيب مهم: «deleted ثم inserted على الترتيب»، فالأول <del> (بيتعرض بخط في وسطه) وبعده <ins> (بيتعرض بخط تحته). الاختيار A معكوس الترتيب. <sub> و<sup> للنص المنخفض والمرتفع زي H2O و m2. <b> و<i> عريض ومائل ومش ليهم علاقة بالحذف والإضافة."
+   },
+   {
+    "q": "What does the <br/> tag do?",
+    "o": [
+     "Starts a new paragraph with extra spacing",
+     "Starts a new line without starting a new paragraph",
+     "Draws a horizontal line between sections",
+     "Makes the text bold"
+    ],
+    "c": 1,
+    "e": "سؤال جاي في كويز 1 موديل B وموديل C، ومفتاح الدكتور في الاتنين B) سطر جديد من غير باراجراف جديد. <br/> عنصر void بيكسر السطر جوه نفس الفقرة، فالمسافة بين السطور بتبقى عادية. الباراجراف الجديد بمسافات هو <p>. الخط الأفقي هو <hr>. التخين هو <b> أو <strong>."
+   },
+   {
+    "q": "Where is INTERNAL CSS written?",
+    "o": [
+     "Inside a <link> element in the <body>",
+     "In a separate .css file only",
+     "Inside a <style> element in the <head>",
+     "Inside the <title> element"
+    ],
+    "c": 2,
+    "e": "من كويز 1 (موديل B)، ومفتاح الدكتور C) جوه <style> في الـ<head>. الـCSS الداخلي (internal) بيتكتب في عنصر <style> جوه الـhead فبيطبّق على الصفحة دي بس. <link> بيستخدم للـCSS الخارجي (external) وبيتحط في الـhead مش في الـbody. الملف المنفصل ده تعريف الـexternal. <title> عنوان الصفحة ومش مكان لأي ستايل."
+   },
+   {
+    "q": "Which form input lets the user select only ONE choice out of many?",
+    "o": [
+     "<input type=\"checkbox\">",
+     "<input type=\"radio\">",
+     "<input type=\"text\">",
+     "<input type=\"submit\">"
+    ],
+    "c": 1,
+    "e": "سؤال في كويز 1 موديل B وموديل C، ومفتاح الدكتور B) الـradio. أزرار الـradio اللي ليها نفس الـname بتعمل مجموعة واحدة، فاختيار واحد بس بيتحدد. الـcheckbox بتسمح بأكتر من اختيار. type=\"text\" حقل كتابة حر مش اختيار. type=\"submit\" زرار إرسال الفورم مش خيار."
+   },
+   {
+    "q": "Which of the following is a responsibility of back-end development?",
+    "o": [
+     "Server-side logic, databases, and APIs",
+     "Choosing fonts and colors for the page",
+     "Making the page layout responsive in the browser",
+     "Writing the <head> and <body> tags"
+    ],
+    "c": 0,
+    "e": "من كويز 1 (موديل C)، ومفتاح الدكتور A) منطق السيرفر وقواعد البيانات والـAPIs. الـback-end هو اللي بيشتغل على السيرفر: معالجة الطلبات، التخزين في الداتابيز، وبناء الـAPI اللي الواجهة بتكلّمها. اختيار الخطوط والألوان وتجاوب التخطيط دول شغل front-end (CSS). كتابة <head> و<body> هي أساسًا HTML وبرضه واجهة."
+   },
+   {
+    "q": "Which links does the rule a:visited { color: green; } affect?",
+    "o": [
+     "Links that the user has already visited",
+     "Links while the mouse is over them",
+     "Links that have never been visited",
+     "All text in the page"
+    ],
+    "c": 0,
+    "e": "من كويز 1 (موديل C)، ومفتاح الدكتور A) اللينكات اللي المستخدم زارها قبل كده. :visited من الـpseudo-classes وبتتطبق على اللينك اللي موجود في تاريخ المتصفح. الماوس فوقه اسمه :hover. اللي مااتزارش اسمه :link. النص كله مش لينك أصلًا، والمحدد a مش بيصيب غير عناصر <a>."
+   },
+   {
+    "q": "A browser needs to send an HTTP request to a server. Why is DNS important for this?",
+    "o": [
+     "It converts the domain name into an IP address so the browser can reach the server",
+     "It encrypts the HTTP messages between the browser and the server",
+     "It stores a cached copy of the page on the server",
+     "It picks the fastest browser to open the page"
+    ],
+    "c": 0,
+    "e": "سؤال من ميدتيرم Fall 2026 (سؤال 1-أ)، وإجابة الدكتور: المتصفح عنده اسم الدومين بس ومش عنده الـIP، والـDNS بيحوّل الاسم لعنوان IP عشان المتصفح يعرف يكلّم السيرفر. التشفير شغل TLS مش DNS. تخزين نسخة من الصفحة ده كاش (browser/server cache) ومش وظيفة الـDNS. اختيار البراوزر نفسه مالوش علاقة بالشبكة."
+   },
+   {
+    "q": "A browser receives an HTML page that contains an <img> tag. Why does it need to send a second HTTP request to display the page?",
+    "o": [
+     "Because the image is a separate file stored on the server, so the browser requests it with its own HTTP request",
+     "Because the browser always sends every request twice to confirm the connection",
+     "Because the CSS file must be downloaded before the HTML is parsed",
+     "Because a second request is only needed when the page contains a form"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 1-ب)، وإجابة الدكتور: أول طلب جاب ملف الـHTML، ولما البراوزر لقى <img> محتاجة صورة متخزنة على السيرفر، بعت طلب تاني منفصل يجيب الصورة. كل مورد (صورة، CSS، JS) بيتحمّل بطلب خاص بيه. البراوزر مش بيبعت كل طلب مرتين، والـCSS بيتحمّل في طلبه المستقل برضه، والفورم مش شرط لطلب تاني."
+   },
+   {
+    "q": "Why is the TLS protocol used for web traffic?",
+    "o": [
+     "It encrypts HTTP messages because they can carry sensitive data such as passwords and card numbers",
+     "It speeds up the page by compressing the images",
+     "It translates domain names into IP addresses",
+     "It stores the user's cookies on the server"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 1-ج)، وإجابة الدكتور: TLS بيشفّر رسائل HTTP لأنها ممكن تشيل بيانات حساسة زي كلمات السر وأرقام الكروت. ترجمة الأسماء لـIP شغل DNS. ضغط الصور مش وظيفة TLS. الكوكيز بتتخزن عند المتصفح وبتتبعت مع الطلب، مش وظيفة TLS تخزينها على السيرفر."
+   },
+   {
+    "q": "Complete: currently, the most widely used web browser is …",
+    "o": [
+     "Google Chrome",
+     "Internet Explorer",
+     "Opera",
+     "Netscape"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 1-د)، وإجابة الدكتور: Google Chrome. ده سؤال معرفة عامة بيتكرر في الميدتيرم، والإجابة المعتمدة هي كروم لأنه الأكثر استخدامًا. Internet Explorer اتوقف تطويره وبقى Edge، و Opera حصة سوقه صغيرة، و Netscape اختفى من زمان."
+   },
+   {
+    "q": "For this HTML: <ol><li>HTML<\/li><li>CSS<ul><li>Selectors<\/li><li>Box model<\/li><\/ul><\/li><\/ol> — what appears in the browser?",
+    "o": [
+     "1. HTML, then 2. CSS with Selectors and Box model as bullets inside item 2",
+     "1. HTML, then 2. CSS with Selectors and Box model numbered 3 and 4",
+     "HTML and CSS as bullets, with Selectors and Box model numbered",
+     "Only CSS and its two sub-items appear"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 2-أ)، وإجابة الدكتور: عنصرين مرقّمين (1. HTML و 2. CSS)، وجوه العنصر التاني قائمة نقطية فيها Selectors و Box model، لأن <ul> جوه <li> والتانية جوه <ol>. الترقيم بيتحدد بنوع القائمة الأب: <ol> ترقيم و<ul> نقط، فالاتنين مش بيتحولوا لترقيم ولا العكس. مفيش عناصر بتختفي، فاختيار «CSS بس» غلط."
+   },
+   {
+    "q": "In the rule h1 { color: #00FF00; }, what color is specified?",
+    "o": [
+     "Green",
+     "Red",
+     "Blue",
+     "White"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 2-ب)، وإجابة الدكتور: أخضر (Green). كود الـhex بيتقسم ثلاث مجموعات: أحمر ثم أخضر ثم أزرق. هنا الحمرة 00 والأزرق 00 والأخضر FF (أقصى قيمة)، يعني أخضر نقي. #FF0000 كان هيبقى أحمر، و#0000FF أزرق، و#FFFFFF أبيض."
+   },
+   {
+    "q": "The same color #00FF00 can be written in RGB as:",
+    "o": [
+     "color: RGB(0, 255, 0);",
+     "color: RGB(255, 0, 0);",
+     "color: RGB(0, 0, 255);",
+     "color: RGB(0, 255);"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 2-ج)، وإجابة الدكتور: RGB(0, 255, 0). الـFF في الـhex بتساوي 255 في النظام العشري، و 00 بتساوي 0، فالترتيب أحمر 0، أخضر 255، أزرق 0. RGB(255,0,0) أحمر، وRGB(0,0,255) أزرق، والاختيار الأخير ناقص قيمة تالتة فمش صيغة RGB صحيحة."
+   },
+   {
+    "q": "Given h1 { color: #00FF00  font-size: 24px; }, why are the styles not applied as expected?",
+    "o": [
+     "A semicolon is missing at the end of the color line",
+     "The color must be written in RGB only",
+     "font-size must come before color",
+     "An h1 cannot take two properties"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 2-هـ)، وإجابة الدكتور: ناقصة فاصلة منقوطة (semicolon) بعد قيمة الـcolor، فالبراوزر بيعتبر السطرين تصريح واحد غلط وبيتجاهلهم. الـhex صيغة لون صحيحة زي الـRGB بالظبط. ترتيب الخصائص مش شرط. والعنصر الواحد بياخد أي عدد من الخصائص عادي."
+   },
+   {
+    "q": "With <h1 id=\"title\">Hello<\/h1>, <p class=\"note\">One<\/p>, <p>Two<\/p>, <p class=\"note\">Three<\/p> and rules p{color:green}, .note{font-weight:bold}, #title{color:red}: which paragraphs are bold?",
+    "o": [
+     "Paragraph One and Paragraph Three",
+     "All three paragraphs",
+     "Only paragraph Two",
+     "No paragraph is bold"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 3-ب)، وإجابة الدكتور: الفقرة One والفقرة Three. قاعدة .note بتختار بالكلاس، والكلاس موجود على الفقرتين دول بس، فالتخين بيطبق عليهم. الفقرة Two مفيهاش كلاس فبتاخد اللون الأخضر من p بس من غير تخين. كل الفقرات خضراء لكن مش كلها عريضة، وده الفرق بين اللون والـfont-weight."
+   },
+   {
+    "q": "In the same example, what color is the h1?",
+    "o": [
+     "Red",
+     "Green",
+     "Black",
+     "Blue"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 3-ج)، وإجابة الدكتور: أحمر. الـh1 عنده id=\"title\" فقاعدة #title { color: red; } بتصيبه، والـid أقوى في الأولوية (specificity) من محدد الوسم p، فالأحمر بيفوز. الأخضر كان للفقرات بس، والأسود هو اللون الافتراضي اللي بيتلغي لما تيجي قاعدة، والأزرق مش موجود في القواعد أصلًا."
+   },
+   {
+    "q": "After adding p { border-style: solid; }, how can paragraph Two alone be displayed without a border?",
+    "o": [
+     "Put an inline style on that element: <p style=\"border-style:none;\">Two<\/p>",
+     "Add the class note to paragraph Two",
+     "Add a second p { border-style: solid; } rule",
+     "Add !important to the p rule"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 3-هـ)، وإجابة الدكتور: تحط ستايل مضمّن (inline) على العنصر نفسه: <p style=\"border-style:none;\">Two<\/p>. الستايل المضمّن أقوى من قواعد الملف، فبيلغي الحد للفقرة دي بس. إضافة كلاس note بيخليها عريضة ومش بيلغي الحد. تكرار نفس القاعدة مش بيغيّر حاجة. و!important على قاعدة p هيثبّت الحد أكتر مش هيلغيه."
+   }
+  ],
+  "n": 21
+ },
  {
   "id": "html",
   "title": "HTML — الوسوم الأساسية",

@@ -1,0 +1,1790 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فاينل CSE211 — Web Programming</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#eef2f7;--card:#fff;--ink:#16202b;--muted:#5b6b7c;--line:#dde4ec;
+  --blue:#1a73e8;--navy:#14213d;--green:#2e7d32;--greenbg:#e9f5ea;--red:#c62828;--redbg:#fdecea;
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  background:var(--bg);color:var(--ink);direction:rtl;line-height:1.65;
+  -webkit-text-size-adjust:100%;
+}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 4px rgba(16,32,54,.06)}
+.hwrap{max-width:900px;margin:0 auto;padding:9px 12px}
+h1{font-size:15px;margin:0 0 2px;text-align:center;color:var(--navy)}
+h1 small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:3px;line-height:1.5}
+.bar{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:8px;flex-wrap:wrap}
+select{flex:1 1 210px;max-width:320px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-family:inherit;font-size:13px;color:var(--ink)}
+.btn{padding:7px 12px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-family:inherit;font-size:13px;color:var(--ink);transition:.15s}
+.btn:hover{border-color:#b9c6d6;background:#f7f9fc}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.score{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px;font-size:12.5px}
+.chip{padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:#f7f9fc}
+.chip.ok{background:var(--greenbg);border-color:#bfe0c2;color:#1f5d23}
+.chip.bad{background:var(--redbg);border-color:#f3c9c5;color:#8e1f1a}
+.chip.rem{background:#eef4fb;border-color:#cfe0f5;color:#14508c}
+.progress{height:6px;background:#e6ecf3;border-radius:99px;overflow:hidden;margin-top:8px}
+.progress > i{display:block;height:100%;width:0;background:var(--blue);transition:width .25s}
+main{max-width:900px;margin:0 auto;padding:12px 10px 60px}
+.sechead{margin:22px 0 10px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-right:5px solid var(--navy);border-radius:12px}
+.sechead:first-child{margin-top:6px}
+.sechead h2{margin:0;font-size:15.5px;color:var(--navy)}
+.sechead span{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+.cards{display:flex;flex-direction:column;gap:11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;box-shadow:0 1px 3px rgba(16,32,54,.05)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tag{font-size:11px;color:#14508c;background:#eef4fb;border:1px solid #d6e4f7;border-radius:999px;padding:2px 9px}
+.count{font-size:11.5px;color:var(--muted)}
+.qtext{font-size:15.5px;font-weight:700;line-height:1.6;margin:2px 0 11px;direction:ltr;text-align:left}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{
+  display:flex;gap:9px;align-items:flex-start;text-align:left;width:100%;direction:ltr;
+  padding:9px 11px;border:1px solid var(--line);background:#fff;border-radius:10px;
+  cursor:pointer;font-size:13.6px;line-height:1.55;transition:.15s;font-family:inherit;color:var(--ink)
+}
+.opt:hover:not(.locked){border-color:#9fb6d1;background:#f8fbff}
+.opt .ltr{flex:0 0 24px;height:24px;border-radius:50%;background:#eef2f7;color:#33475b;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.opt.chosen-ok,.opt.reveal-ok{border-color:#7cc080;background:var(--greenbg)}
+.opt.chosen-ok .ltr,.opt.reveal-ok .ltr{background:var(--green);color:#fff}
+.opt.chosen-bad{border-color:#e79b95;background:var(--redbg)}
+.opt.chosen-bad .ltr{background:var(--red);color:#fff}
+.opt.locked{cursor:default}
+.opt.dim{opacity:.6}
+.feedback{margin-top:11px;border-radius:10px;padding:10px 12px;font-size:13.4px;display:none;direction:rtl;text-align:right}
+.feedback.show{display:block}
+.feedback.ok{background:var(--greenbg);border-right:5px solid var(--green)}
+.feedback.bad{background:var(--redbg);border-right:5px solid var(--red)}
+.feedback b.head{display:block;margin-bottom:4px;font-size:13.8px}
+.feedback .ans{display:block;margin-bottom:6px;font-size:13.2px}
+.feedback .ans i{direction:ltr;unicode-bidi:embed;font-style:normal;font-weight:700}
+.feedback .why{color:#243447;font-size:13.1px;line-height:1.75}
+.empty{text-align:center;color:var(--muted);padding:28px 10px}
+footer{max-width:900px;margin:0 auto;padding:0 12px 34px;color:var(--muted);font-size:11.5px;text-align:center;line-height:1.7}
+@media (max-width:560px){
+  h1{font-size:13.5px}
+  .qtext{font-size:14.6px}
+  .opt{font-size:13px;padding:9px 10px}
+  main{padding:10px 7px 50px}
+  .sechead{padding:9px 10px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <h1>فاينل CSE211 — Web Programming
+      <small>مراجعة على مقرر HTML و CSS و JavaScript فقط — 134 سؤال في 8 أقسام، أولها أسئلة الدكتور الفعلية من كويز 1 والميدتيرم</small>
+    </h1>
+    <div class="bar">
+      <select id="fSec" aria-label="القسم"></select>
+      <button class="btn" id="btnShuffle" type="button">ترتيب عشوائي</button>
+      <button class="btn primary" id="btnReset" type="button">إعادة</button>
+    </div>
+    <div class="score">
+      <span class="chip ok">صح: <b id="sOk">0</b> من <b id="sTot">0</b></span>
+      <span class="chip bad">غلط: <b id="sBad">0</b></span>
+      <span class="chip rem">متبقي: <b id="sLeft">0</b></span>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+  </div>
+</header>
+
+<main>
+  <div id="host"></div>
+</main>
+
+<footer>
+  صفحة مراجعة شخصية — الأسئلة والشروح مكتوبة على موضوعات المحاضرات واللابس المقررة في الفاينل، ومش أسئلة مسربة من امتحان.
+</footer>
+
+<script>
+const DATA = [
+ {
+  "id": "doctor",
+  "title": "أسئلة الدكتور الفعلية — كويز 1 (موديلات A / B / C) والميدتيرم",
+  "src": "CSE211_Quiz 1_Model A/B/C + إجاباتها، وCSE211 Midterm Exam Fall 2026 - Model Answer (د. عبدالله حسن)",
+  "questions": [
+   {
+    "q": "A button on a web page must show a message when the user clicks it. Which core web technology is responsible for this behavior?",
+    "o": [
+     "HTML",
+     "CSS",
+     "JavaScript",
+     "MySQL"
+    ],
+    "c": 2,
+    "e": "سؤال من كويز 1 (موديل A)، ومفتاح تصحيح الدكتور: C) JavaScript. السلوك (behavior) والتفاعل مع ضغطة المستخدم شغل JavaScript، لأنها اللغة اللي بتتنفّذ جوه البراوزر وتتعامل مع الأحداث (events) زي click. HTML مسؤولة عن هيكل المحتوى (structure) بس ومفيش فيها منطق، و CSS مسؤولة عن الشكل (presentation)، و MySQL قاعدة بيانات على السيرفر ومش ليها علاقة بسلوك زرار في صفحة."
+   },
+   {
+    "q": "Which CSS rule selects ONLY the element that has id=\"p20\"?",
+    "o": [
+     ".p20 { font-weight: bold; }",
+     "p20 { font-weight: bold; }",
+     "p { font-weight: bold; }",
+     "#p20 { font-weight: bold; }"
+    ],
+    "c": 3,
+    "e": "سؤال متكرر في كويز 1 (موديل A و B و C) ومفتاح الدكتور دايمًا D) #p20. الشباك (#) هو محدد الـid، والـid فريد في الصفحة فبيصيب عنصر واحد بس. النقطة (.) بتختار بالـclass فـ.p20 كانت هتصيب كل عناصر class=\"p20\". p20 من غير علامة بتختار وسوم اسمها p20 (مش موجودة). p لوحدها بتختار كل فقرات الصفحة، وده عكس المطلوب."
+   },
+   {
+    "q": "Which tag contains the text shown in the browser tab and must be placed inside the <head> tag?",
+    "o": [
+     "<title>",
+     "<body>",
+     "<h1>",
+     "<html>"
+    ],
+    "c": 0,
+    "e": "من كويز 1 (موديل A، ومفتاحه A)، ونفس الفكرة جت في موديل B بصيغة «فين مكان <title>؟» وإجابتها Inside the <head>. الـ<title> هو اللي بيظهر في تاب البراوزر وجوه <head>. <body> بيحتوي المحتوى الظاهر في الصفحة نفسها، و<h1> عنوان ظاهر جوه الصفحة، و<html> هو الجذر اللي بيغلّف كل حاجة."
+   },
+   {
+    "q": "Which CSS rule styles every element that has class=\"large\"?",
+    "o": [
+     "#large { font-size: 16px; }",
+     ".large { font-size: 16px; }",
+     "large { font-size: 16px; }",
+     "<large> { font-size: 16px; }"
+    ],
+    "c": 1,
+    "e": "من كويز 1 (موديل A)، ومفتاح الدكتور B) .large. النقطة بتختار بالـclass، والكلاس ينفع يتكرر على كذا عنصر فبتصيبهم كلهم. #large بتختار عنصر واحد بالـid مش الكلاس. large من غير علامة بتختار وسوم اسمها large. <large> صيغة مش صحيحة في CSS أصلًا (الوسوم مش بتتكتب بالأقواس الزاوية في المحددات)."
+   },
+   {
+    "q": "Which pair of tags shows deleted text and inserted text, respectively?",
+    "o": [
+     "<ins> and <del>",
+     "<sub> and <sup>",
+     "<del> and <ins>",
+     "<b> and <i>"
+    ],
+    "c": 2,
+    "e": "من كويز 1 (موديل A)، ومفتاح الدكتور C) <del> and <ins>. الترتيب مهم: «deleted ثم inserted على الترتيب»، فالأول <del> (بيتعرض بخط في وسطه) وبعده <ins> (بيتعرض بخط تحته). الاختيار A معكوس الترتيب. <sub> و<sup> للنص المنخفض والمرتفع زي H2O و m2. <b> و<i> عريض ومائل ومش ليهم علاقة بالحذف والإضافة."
+   },
+   {
+    "q": "What does the <br/> tag do?",
+    "o": [
+     "Starts a new paragraph with extra spacing",
+     "Starts a new line without starting a new paragraph",
+     "Draws a horizontal line between sections",
+     "Makes the text bold"
+    ],
+    "c": 1,
+    "e": "سؤال جاي في كويز 1 موديل B وموديل C، ومفتاح الدكتور في الاتنين B) سطر جديد من غير باراجراف جديد. <br/> عنصر void بيكسر السطر جوه نفس الفقرة، فالمسافة بين السطور بتبقى عادية. الباراجراف الجديد بمسافات هو <p>. الخط الأفقي هو <hr>. التخين هو <b> أو <strong>."
+   },
+   {
+    "q": "Where is INTERNAL CSS written?",
+    "o": [
+     "Inside a <link> element in the <body>",
+     "In a separate .css file only",
+     "Inside a <style> element in the <head>",
+     "Inside the <title> element"
+    ],
+    "c": 2,
+    "e": "من كويز 1 (موديل B)، ومفتاح الدكتور C) جوه <style> في الـ<head>. الـCSS الداخلي (internal) بيتكتب في عنصر <style> جوه الـhead فبيطبّق على الصفحة دي بس. <link> بيستخدم للـCSS الخارجي (external) وبيتحط في الـhead مش في الـbody. الملف المنفصل ده تعريف الـexternal. <title> عنوان الصفحة ومش مكان لأي ستايل."
+   },
+   {
+    "q": "Which form input lets the user select only ONE choice out of many?",
+    "o": [
+     "<input type=\"checkbox\">",
+     "<input type=\"radio\">",
+     "<input type=\"text\">",
+     "<input type=\"submit\">"
+    ],
+    "c": 1,
+    "e": "سؤال في كويز 1 موديل B وموديل C، ومفتاح الدكتور B) الـradio. أزرار الـradio اللي ليها نفس الـname بتعمل مجموعة واحدة، فاختيار واحد بس بيتحدد. الـcheckbox بتسمح بأكتر من اختيار. type=\"text\" حقل كتابة حر مش اختيار. type=\"submit\" زرار إرسال الفورم مش خيار."
+   },
+   {
+    "q": "Which of the following is a responsibility of back-end development?",
+    "o": [
+     "Server-side logic, databases, and APIs",
+     "Choosing fonts and colors for the page",
+     "Making the page layout responsive in the browser",
+     "Writing the <head> and <body> tags"
+    ],
+    "c": 0,
+    "e": "من كويز 1 (موديل C)، ومفتاح الدكتور A) منطق السيرفر وقواعد البيانات والـAPIs. الـback-end هو اللي بيشتغل على السيرفر: معالجة الطلبات، التخزين في الداتابيز، وبناء الـAPI اللي الواجهة بتكلّمها. اختيار الخطوط والألوان وتجاوب التخطيط دول شغل front-end (CSS). كتابة <head> و<body> هي أساسًا HTML وبرضه واجهة."
+   },
+   {
+    "q": "Which links does the rule a:visited { color: green; } affect?",
+    "o": [
+     "Links that the user has already visited",
+     "Links while the mouse is over them",
+     "Links that have never been visited",
+     "All text in the page"
+    ],
+    "c": 0,
+    "e": "من كويز 1 (موديل C)، ومفتاح الدكتور A) اللينكات اللي المستخدم زارها قبل كده. :visited من الـpseudo-classes وبتتطبق على اللينك اللي موجود في تاريخ المتصفح. الماوس فوقه اسمه :hover. اللي مااتزارش اسمه :link. النص كله مش لينك أصلًا، والمحدد a مش بيصيب غير عناصر <a>."
+   },
+   {
+    "q": "A browser needs to send an HTTP request to a server. Why is DNS important for this?",
+    "o": [
+     "It converts the domain name into an IP address so the browser can reach the server",
+     "It encrypts the HTTP messages between the browser and the server",
+     "It stores a cached copy of the page on the server",
+     "It picks the fastest browser to open the page"
+    ],
+    "c": 0,
+    "e": "سؤال من ميدتيرم Fall 2026 (سؤال 1-أ)، وإجابة الدكتور: المتصفح عنده اسم الدومين بس ومش عنده الـIP، والـDNS بيحوّل الاسم لعنوان IP عشان المتصفح يعرف يكلّم السيرفر. التشفير شغل TLS مش DNS. تخزين نسخة من الصفحة ده كاش (browser/server cache) ومش وظيفة الـDNS. اختيار البراوزر نفسه مالوش علاقة بالشبكة."
+   },
+   {
+    "q": "A browser receives an HTML page that contains an <img> tag. Why does it need to send a second HTTP request to display the page?",
+    "o": [
+     "Because the image is a separate file stored on the server, so the browser requests it with its own HTTP request",
+     "Because the browser always sends every request twice to confirm the connection",
+     "Because the CSS file must be downloaded before the HTML is parsed",
+     "Because a second request is only needed when the page contains a form"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 1-ب)، وإجابة الدكتور: أول طلب جاب ملف الـHTML، ولما البراوزر لقى <img> محتاجة صورة متخزنة على السيرفر، بعت طلب تاني منفصل يجيب الصورة. كل مورد (صورة، CSS، JS) بيتحمّل بطلب خاص بيه. البراوزر مش بيبعت كل طلب مرتين، والـCSS بيتحمّل في طلبه المستقل برضه، والفورم مش شرط لطلب تاني."
+   },
+   {
+    "q": "Why is the TLS protocol used for web traffic?",
+    "o": [
+     "It encrypts HTTP messages because they can carry sensitive data such as passwords and card numbers",
+     "It speeds up the page by compressing the images",
+     "It translates domain names into IP addresses",
+     "It stores the user's cookies on the server"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 1-ج)، وإجابة الدكتور: TLS بيشفّر رسائل HTTP لأنها ممكن تشيل بيانات حساسة زي كلمات السر وأرقام الكروت. ترجمة الأسماء لـIP شغل DNS. ضغط الصور مش وظيفة TLS. الكوكيز بتتخزن عند المتصفح وبتتبعت مع الطلب، مش وظيفة TLS تخزينها على السيرفر."
+   },
+   {
+    "q": "Complete: currently, the most widely used web browser is …",
+    "o": [
+     "Google Chrome",
+     "Internet Explorer",
+     "Opera",
+     "Netscape"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 1-د)، وإجابة الدكتور: Google Chrome. ده سؤال معرفة عامة بيتكرر في الميدتيرم، والإجابة المعتمدة هي كروم لأنه الأكثر استخدامًا. Internet Explorer اتوقف تطويره وبقى Edge، و Opera حصة سوقه صغيرة، و Netscape اختفى من زمان."
+   },
+   {
+    "q": "For this HTML: <ol><li>HTML<\/li><li>CSS<ul><li>Selectors<\/li><li>Box model<\/li><\/ul><\/li><\/ol> — what appears in the browser?",
+    "o": [
+     "1. HTML, then 2. CSS with Selectors and Box model as bullets inside item 2",
+     "1. HTML, then 2. CSS with Selectors and Box model numbered 3 and 4",
+     "HTML and CSS as bullets, with Selectors and Box model numbered",
+     "Only CSS and its two sub-items appear"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 2-أ)، وإجابة الدكتور: عنصرين مرقّمين (1. HTML و 2. CSS)، وجوه العنصر التاني قائمة نقطية فيها Selectors و Box model، لأن <ul> جوه <li> والتانية جوه <ol>. الترقيم بيتحدد بنوع القائمة الأب: <ol> ترقيم و<ul> نقط، فالاتنين مش بيتحولوا لترقيم ولا العكس. مفيش عناصر بتختفي، فاختيار «CSS بس» غلط."
+   },
+   {
+    "q": "In the rule h1 { color: #00FF00; }, what color is specified?",
+    "o": [
+     "Green",
+     "Red",
+     "Blue",
+     "White"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 2-ب)، وإجابة الدكتور: أخضر (Green). كود الـhex بيتقسم ثلاث مجموعات: أحمر ثم أخضر ثم أزرق. هنا الحمرة 00 والأزرق 00 والأخضر FF (أقصى قيمة)، يعني أخضر نقي. #FF0000 كان هيبقى أحمر، و#0000FF أزرق، و#FFFFFF أبيض."
+   },
+   {
+    "q": "The same color #00FF00 can be written in RGB as:",
+    "o": [
+     "color: RGB(0, 255, 0);",
+     "color: RGB(255, 0, 0);",
+     "color: RGB(0, 0, 255);",
+     "color: RGB(0, 255);"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 2-ج)، وإجابة الدكتور: RGB(0, 255, 0). الـFF في الـhex بتساوي 255 في النظام العشري، و 00 بتساوي 0، فالترتيب أحمر 0، أخضر 255، أزرق 0. RGB(255,0,0) أحمر، وRGB(0,0,255) أزرق، والاختيار الأخير ناقص قيمة تالتة فمش صيغة RGB صحيحة."
+   },
+   {
+    "q": "Given h1 { color: #00FF00  font-size: 24px; }, why are the styles not applied as expected?",
+    "o": [
+     "A semicolon is missing at the end of the color line",
+     "The color must be written in RGB only",
+     "font-size must come before color",
+     "An h1 cannot take two properties"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 2-هـ)، وإجابة الدكتور: ناقصة فاصلة منقوطة (semicolon) بعد قيمة الـcolor، فالبراوزر بيعتبر السطرين تصريح واحد غلط وبيتجاهلهم. الـhex صيغة لون صحيحة زي الـRGB بالظبط. ترتيب الخصائص مش شرط. والعنصر الواحد بياخد أي عدد من الخصائص عادي."
+   },
+   {
+    "q": "With <h1 id=\"title\">Hello<\/h1>, <p class=\"note\">One<\/p>, <p>Two<\/p>, <p class=\"note\">Three<\/p> and rules p{color:green}, .note{font-weight:bold}, #title{color:red}: which paragraphs are bold?",
+    "o": [
+     "Paragraph One and Paragraph Three",
+     "All three paragraphs",
+     "Only paragraph Two",
+     "No paragraph is bold"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 3-ب)، وإجابة الدكتور: الفقرة One والفقرة Three. قاعدة .note بتختار بالكلاس، والكلاس موجود على الفقرتين دول بس، فالتخين بيطبق عليهم. الفقرة Two مفيهاش كلاس فبتاخد اللون الأخضر من p بس من غير تخين. كل الفقرات خضراء لكن مش كلها عريضة، وده الفرق بين اللون والـfont-weight."
+   },
+   {
+    "q": "In the same example, what color is the h1?",
+    "o": [
+     "Red",
+     "Green",
+     "Black",
+     "Blue"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 3-ج)، وإجابة الدكتور: أحمر. الـh1 عنده id=\"title\" فقاعدة #title { color: red; } بتصيبه، والـid أقوى في الأولوية (specificity) من محدد الوسم p، فالأحمر بيفوز. الأخضر كان للفقرات بس، والأسود هو اللون الافتراضي اللي بيتلغي لما تيجي قاعدة، والأزرق مش موجود في القواعد أصلًا."
+   },
+   {
+    "q": "After adding p { border-style: solid; }, how can paragraph Two alone be displayed without a border?",
+    "o": [
+     "Put an inline style on that element: <p style=\"border-style:none;\">Two<\/p>",
+     "Add the class note to paragraph Two",
+     "Add a second p { border-style: solid; } rule",
+     "Add !important to the p rule"
+    ],
+    "c": 0,
+    "e": "من الميدتيرم (سؤال 3-هـ)، وإجابة الدكتور: تحط ستايل مضمّن (inline) على العنصر نفسه: <p style=\"border-style:none;\">Two<\/p>. الستايل المضمّن أقوى من قواعد الملف، فبيلغي الحد للفقرة دي بس. إضافة كلاس note بيخليها عريضة ومش بيلغي الحد. تكرار نفس القاعدة مش بيغيّر حاجة. و!important على قاعدة p هيثبّت الحد أكتر مش هيلغيه."
+   }
+  ],
+  "n": 21
+ },
+ {
+  "id": "html",
+  "title": "HTML — الوسوم الأساسية",
+  "src": "محاضرة 2 (HTML 1) + لاب 2 (Essential HTML Tags)",
+  "questions": [
+   {
+    "q": "HTML stands for:",
+    "o": [
+     "HyperText Markup Language",
+     "Home Tool Markup Language",
+     "Hyperlink Text Making Language",
+     "High-level Text Machine Language"
+    ],
+    "c": 0,
+    "e": "HTML = HyperText Markup Language، أي لغة توصيف نص متشعّب. الكلمة المهمة هي Markup: إحنا بنعلّم المحتوى بوسوم (tags) تقول للبراوزر ده عنوان وده فقرة وده لينك، ومش بنكتب منطق زي if و loops. عشان كده HTML مش لغة برمجة (programming language) ومفيهاش متغيرات ولا حسابات. باقي الاختيارات بتلعب على شكل الحروف بس، ومفيش حاجة اسمها Home Tool Language ولا High-level Text Machine."
+   },
+   {
+    "q": "Which element is the root element of an HTML page?",
+    "o": [
+     "<html>",
+     "<body>",
+     "<head>",
+     "<!DOCTYPE html>"
+    ],
+    "c": 0,
+    "e": "الـ<html> هو الـroot: بيغلّف الصفحة كلها، وجواه عنصرين أساسيين <head> للميتاداتا و<body> للمحتوى الظاهر. <body> و <head> أجزاء جوّه الـroot، مش الجذر نفسه. <!DOCTYPE html> سطر إعلان (declaration) بيسبق الـ<html> ويقول للبراوزر إن الملف HTML5، وهو مش عنصر ومش بيتقفل خالص."
+   },
+   {
+    "q": "Which section holds information about the page (title, charset, linked CSS) that is not displayed in the page body?",
+    "o": [
+     "<head>",
+     "<body>",
+     "<main>",
+     "<footer>"
+    ],
+    "c": 0,
+    "e": "الـ<head> فيه ميتاداتا الصفحة: <title> و <meta charset> و <link> لملف الـCSS. المحتوى اللي المستخدم بيشوفه بيكون في <body>، والـ<main> جوه الـbody وبيمثّل المحتوى الأساسي. <footer> جزء ظاهر في آخر الصفحة. يعني اللي مش بيتعرض للمستخدم مكانه <head>."
+   },
+   {
+    "q": "Where does the <title> element go, and what does it do?",
+    "o": [
+     "Inside <head>; it shows as the page name in the browser tab",
+     "Inside <body>; it prints a big heading on the page",
+     "Inside <footer>; it shows the copyright",
+     "Anywhere in the page; it has no effect on display"
+    ],
+    "c": 0,
+    "e": "<title> بيتحط جوه <head> وبيظهر في تاب البراوزر (وفي نتايج البحث كعنوان الصفحة). هو مش عنوان ظاهر جوه الصفحة؛ العنوان الظاهر بيكون <h1> جوه <body>. وجوده في <footer> أو في أي مكان مالوش معنى، ولو حطيته في الـbody البراوزر بيعتبره نص عادي وغالبًا مش هيظهر زي المتوقع."
+   },
+   {
+    "q": "Which of these is a void (empty) element that has no closing tag?",
+    "o": [
+     "<img>",
+     "<p>",
+     "<div>",
+     "<span>"
+    ],
+    "c": 0,
+    "e": "<img> عنصر void: مفيش جواه محتوى نصي، فمش محتاج <\/img> وبياخد بياناته من الـattributes زي src و alt. <p> و <div> و <span> كلهم عناصر بتحتوي محتوى ولازم يتقفلوا. من نفس عيلة الـvoid: <br> و <hr> و <input> و <meta> و <link>."
+   },
+   {
+    "q": "What is the purpose of the alt attribute on an <img> tag?",
+    "o": [
+     "It gives text that shows if the image fails to load and is read by screen readers",
+     "It sets the width of the image",
+     "It adds a caption under the image",
+     "It links the image to another page"
+    ],
+    "c": 0,
+    "e": "alt = alternative text: بيظهر مكان الصورة لو الملف مش موجود أو النت قطع، وقارئ الشاشة (screen reader) بيقراه للمستخدمين المكفوفين، ومحركات البحث بتستخدمه. عرض الصورة بيكون بـwidth/height، والكابشن بيكون بـ<figcaption>، واللينك بيكون بـ<a> حوالين الصورة. عشان كده alt مش اختياري في الصور المعبّرة."
+   },
+   {
+    "q": "Which tag creates a numbered (ordered) list?",
+    "o": [
+     "<ol>",
+     "<ul>",
+     "<dl>",
+     "<list>"
+    ],
+    "c": 0,
+    "e": "<ol> = ordered list وبتطلع ترقيم (1، 2، 3) وبيكون كل عنصر جواها <li>. <ul> = unordered list وبتطلع نقط (bullets). <dl> = definition list وبتشتغل بـ<dt> للاسم و<dd> للشرح، مش بـ<li>. <list> مش وسم HTML أصلي."
+   },
+   {
+    "q": "Which tag creates a bulleted list?",
+    "o": [
+     "<ul>",
+     "<ol>",
+     "<dl>",
+     "<br>"
+    ],
+    "c": 0,
+    "e": "<ul> = unordered list، ونقطها (bullets) مش مرقّمة، وكل عنصر جواها لازم يكون <li>. <ol> مرقّم مش منقّط، <dl> قائمة تعريفات، <br> مجرد سطر جديد ومش قائمة خالص."
+   },
+   {
+    "q": "Which attribute makes a link open in a new browser tab?",
+    "o": [
+     "target=\"_blank\"",
+     "href=\"new\"",
+     "rel=\"new\"",
+     "open=\"tab\""
+    ],
+    "c": 0,
+    "e": "target=\"_blank\" بيقول للبراوزر يفتح اللينك في تاب جديد. href هو عنوان اللينك نفسه، مش مكان الفتح. rel بيوصف العلاقة بين الصفحة واللينك (زي noopener)، ومش بيفتح تاب. open مش attribute معروف للـ<a>، وده attribute بتاع <details>."
+   },
+   {
+    "q": "Which is the correct syntax for an HTML comment?",
+    "o": [
+     "<!-- comment -->",
+     "// comment",
+     "/* comment */",
+     "# comment"
+    ],
+    "c": 0,
+    "e": "تعليق HTML بيتكتب بين <!-- و -->، والبراوزر بيتجاهله ومش بيظهر للمستخدم. // و /* */ تعليقات JavaScript و CSS، و # تعليق في لغات زي Python، ومش تعليقات HTML."
+   },
+   {
+    "q": "Which element is a block-level element by default?",
+    "o": [
+     "<div>",
+     "<span>",
+     "<a>",
+     "<strong>"
+    ],
+    "c": 0,
+    "e": "<div> عنصر block: بياخد عرض السطر بالكامل وبيبدأ في سطر جديد، وده اللي بيخليه مناسب للتخطيط. <span> و <a> و <strong> عناصر inline: بتاخد عرض المحتوى بس وبتقعد جنب بعضها على نفس السطر."
+   },
+   {
+    "q": "How many heading levels does HTML provide, and which one is the largest?",
+    "o": [
+     "6 levels, and <h1> is the largest",
+     "3 levels, and <h1> is the largest",
+     "6 levels, and <h6> is the largest",
+     "4 levels, and <h4> is the largest"
+    ],
+    "c": 0,
+    "e": "HTML فيه 6 مستويات للعناوين من <h1> لأ<h6>. <h1> هو الأكبر والأهم، والخط بيصغر كل ما الرقم يكبر لحد <h6> الأصغر. الأرقام معناها ترتيب الأهمية (hierarchy) مش حجم الخط بس، عشان كده بنستخدمها بالترتيب ومش بنعمل أكتر من <h1> أساسي في الصفحة."
+   },
+   {
+    "q": "What is the difference between <br> and <hr>?",
+    "o": [
+     "<br> inserts a line break; <hr> draws a horizontal rule that separates content",
+     "<br> draws a line; <hr> makes a paragraph",
+     "<br> starts a new paragraph; <hr> ends the document",
+     "They are identical in effect"
+    ],
+    "c": 0,
+    "e": "<br> = line break: سطر جديد جوه نفس الفقرة من غير مسافة باراجراف. <hr> = horizontal rule: خط أفقي بيفصل بين أقسام المحتوى، وفي HTML5 معناه تحوّل موضوعي (thematic break). الاتنين void (من غير وسم قفل). الاتنين مش بيعملوا باراجراف جديد؛ الباراجراف هو <p>."
+   },
+   {
+    "q": "Which attribute on <html> declares the language of the page content?",
+    "o": [
+     "lang",
+     "language",
+     "xml:lang only",
+     "dir"
+    ],
+    "c": 0,
+    "e": "lang=\"ar\" أو lang=\"en\" على <html> بيقول للبراوزر وقارئ الشاشة لغة المحتوى، وده بيساعد في النطق الصحيح والترجمة الآلية. dir بيتحكم في اتجاه الكتابة (rtl/ltr) مش اللغة. language مش attribute قياسي. xml:lang بقى قديم ومش هو الصح في HTML5."
+   },
+   {
+    "q": "What does <!DOCTYPE html> at the top of the file do?",
+    "o": [
+     "Tells the browser the document is HTML5 so it renders in standards mode",
+     "Creates the page title",
+     "Imports the CSS file",
+     "Closes the <html> element"
+    ],
+    "c": 0,
+    "e": "<!DOCTYPE html> إعلان (declaration) بيخلي البراوزر يشغّل الصفحة في standards mode ويطبّق قواعد HTML5 بدل quirks mode اللي بيظهر فيه مشاكل تخطيط. هو مش عنصر ومش بيتقفل، ومش بيعمل عنوان ولا بيستورد CSS (ده شغل <link>)، ومش بيقفل <html> (ده <\/html>)."
+   },
+   {
+    "q": "Which of these is a semantic element that describes the meaning of its content?",
+    "o": [
+     "<header>",
+     "<div>",
+     "<span>",
+     "<b>"
+    ],
+    "c": 0,
+    "e": "العناصر الدلالية (semantic) زي <header> و<nav> و<main> و<article> و<section> و<footer> بتقول معنى الجزء اللي جواها، وده بيساعد قارئ الشاشة ومحركات البحث. <div> و <span> حاويات عامة من غير معنى، و<b> بتخلي الخط عريض بصريًا بس من غير دلالة زي <strong>."
+   }
+  ],
+  "n": 16
+ },
+ {
+  "id": "html2",
+  "title": "HTML — النماذج والجداول والوسائط",
+  "src": "محاضرة 3 (HTML 2) + لاب 2",
+  "questions": [
+   {
+    "q": "Which <form> attribute specifies the URL that receives the submitted data?",
+    "o": [
+     "action",
+     "method",
+     "target",
+     "href"
+    ],
+    "c": 0,
+    "e": "action هو عنوان الصفحة/السكربت اللي بيستقبل بيانات الفورم لما المستخدم يضغط submit. method بتحدد طريقة الإرسال (get أو post) مش المكان. target بتحدد فين يفتح الرد (نفس التاب أو جديد). href بتاعة اللينكات <a>، ومش attribute للفورم."
+   },
+   {
+    "q": "With method=\"get\", where does the form data go?",
+    "o": [
+     "It is appended to the URL as a query string",
+     "It is sent in the request body, hidden from the URL",
+     "It is stored in a cookie automatically",
+     "It is emailed to the action address"
+    ],
+    "c": 0,
+    "e": "في GET البيانات بتتحوّل لـquery string في آخر العنوان: page.php?name=ali&age=20، وبتظهر للمستخدم وفي الـhistory. POST بيحط البيانات في جسم الطلب (request body) ومش بتبان في العنوان، وده الأنسب لكلمات السر والبيانات الكبيرة. GET مش بيعمل كوكيز لوحده، ومفيش إرسال إيميل تلقائي."
+   },
+   {
+    "q": "Which input type hides the characters the user types?",
+    "o": [
+     "type=\"password\"",
+     "type=\"hidden\"",
+     "type=\"text\"",
+     "type=\"secret\""
+    ],
+    "c": 0,
+    "e": "type=\"password\" بيعرض نقط أو نجوم مكان الحروف، بس القيمة نفسها بتتبعت كنص عادي، والحماية الحقيقية بتيجي من HTTPS. type=\"hidden\" مش بيظهر للمستخدم أصلًا وبيتبعت مع الفورم (بيستخدم لبيانات ثابتة زي id). type=\"text\" بيظهر الحروف، و type=\"secret\" مش نوع موجود في HTML."
+   },
+   {
+    "q": "Two radio buttons belong to the same group (only one can be selected) when they share the same:",
+    "o": [
+     "name attribute",
+     "id attribute",
+     "value attribute",
+     "placeholder attribute"
+    ],
+    "c": 0,
+    "e": "الـradio بتتجمّع بالـname: كل radio ليها نفس name يبقى اختيار واحد بس بينهم، ولو الـname مختلف تقدر تختار كلهم. الـid لازم يكون فريد لكل عنصر (وبيربط الـ<label> بالـfor)، والـvalue هي القيمة اللي بتتبعت، والـplaceholder نص إرشادي — كلهم مش بيعملوا تجميع."
+   },
+   {
+    "q": "Which input type lets the user select more than one option at the same time?",
+    "o": [
+     "checkbox",
+     "radio",
+     "text",
+     "submit"
+    ],
+    "c": 0,
+    "e": "الـcheckbox مستقلة عن بعضها، فالمستخدم يقدر يعلّم أي عدد منها، وكل واحدة بتتبعت بقيمتها. الـradio بتسمح باختيار واحد بس في المجموعة. text حقل كتابة، وsubmit زرار إرسال الفورم — مش اختيارات أصلًا."
+   },
+   {
+    "q": "How do you correctly connect a <label> with a text input?",
+    "o": [
+     "<label for=\"email\"> with <input id=\"email\">",
+     "<label id=\"email\"> with <input for=\"email\">",
+     "Put both inside the same <div> and nothing else",
+     "<label name=\"email\"> with <input name=\"email\">"
+    ],
+    "c": 0,
+    "e": "الربط بيتم لما for في الـ<label> يساوي id في الـ<input>، وبكده الضغط على النص بينقل التركيز للحقل وقارئ الشاشة بيقرأ الاسم صح. العكس (for على input و id على label) مش صحيح. مجرد وجودهم في <div> مش بيربطهم. تطابق name مش بيربط الليبل، الـname بيستخدم في إرسال البيانات."
+   },
+   {
+    "q": "Which input type makes the browser check that the value looks like an email address?",
+    "o": [
+     "type=\"email\"",
+     "type=\"text\"",
+     "type=\"mail\"",
+     "type=\"url\""
+    ],
+    "c": 0,
+    "e": "type=\"email\" فيه تحقق مدمج (built-in validation) إن القيمة فيها صيغة بريد صحيحة، وبيظهر كيبورد فيه @ على الموبايل. type=\"text\" مبيعملش أي تحقق. type=\"mail\" مش نوع موجود. type=\"url\" بيتحقق من شكل عنوان موقع، مش بريد."
+   },
+   {
+    "q": "Which attribute forces the user to fill a field before submitting?",
+    "o": [
+     "required",
+     "validate",
+     "must",
+     "needed"
+    ],
+    "c": 0,
+    "e": "required attribute بيمنع الإرسال لو الحقل فاضي، والبراوزر بيظهر رسالة تحذير من عنده من غير أي JavaScript. validate و must و needed مش attributes معروفة في HTML. لو عايز تحقق أكتر تفصيلًا بتستخدم JavaScript أو pattern."
+   },
+   {
+    "q": "Which element should you use for a multi-line text field?",
+    "o": [
+     "<textarea>",
+     "<input type=\"text\">",
+     "<input type=\"textarea\">",
+     "<textfield>"
+    ],
+    "c": 0,
+    "e": "<textarea> هو الحقل متعدد السطور، وحجمه بيتحدد بـrows و cols، وقيمته بتتكتب بين الوسمين <textarea>...<\/textarea> مش في value. <input type=\"text\"> سطر واحد بس. type=\"textarea\" و<textfield> مش موجودين في HTML."
+   },
+   {
+    "q": "Which element creates a drop-down list?",
+    "o": [
+     "<select> with <option> items",
+     "<input type=\"dropdown\">",
+     "<list> with <item>",
+     "<menu> with <choice>"
+    ],
+    "c": 0,
+    "e": "القائمة المنسدلة بتتعمل بـ<select> وجواها <option> لكل اختيار، وبتضيف multiple لو عايز تختار أكتر من واحد، و size بيحوّلها لقائمة ظاهرة. input type=\"dropdown\" مش نوع موجود، و<list>/<item>/<choice> مش وسوم HTML."
+   },
+   {
+    "q": "In a table, what is the difference between <th> and <td>?",
+    "o": [
+     "<th> is a header cell (bold, centered, announced as a header); <td> is a normal data cell",
+     "<th> is a table row; <td> is a table column",
+     "<th> only works inside <thead>; <td> only inside <tbody>",
+     "There is no difference"
+    ],
+    "c": 0,
+    "e": "<th> = table header: خلية عنوان، بتظهر عريضة وفي النص، وقارئ الشاشة بيعلن إنها عنوان مرتبط بالبيانات. <td> = table data: خلية بيانات عادية. الصف هو <tr>، والجدول مش فيه وسم للعمود (الأعمدة بتنشأ تلقائيًا من الخلايا). الـ<th> ينفع في أي مكان، بس الأفضل جوه <thead>."
+   },
+   {
+    "q": "Which attribute makes a cell stretch across two columns?",
+    "o": [
+     "colspan=\"2\"",
+     "rowspan=\"2\"",
+     "width=\"2\"",
+     "span=\"2\""
+    ],
+    "c": 0,
+    "e": "colspan بيدمج الخلية أفقيًا على عدد الأعمدة المطلوب، فبتاخد مكان خليتين في نفس الصف. rowspan بيدمج رأسيًا على عدد الصفوف. width بيحدد عرض الخلية مش دمجها. span مش attribute صحيحة في الجداول."
+   },
+   {
+    "q": "Which element gives a table a title that appears above it?",
+    "o": [
+     "<caption>",
+     "<title>",
+     "<thead>",
+     "<legend>"
+    ],
+    "c": 0,
+    "e": "<caption> هو عنوان الجدول، ولازم يكون أول عنصر جوه <table>، وبيظهر فوق الجدول وبيربطه دلاليًا بقارئ الشاشة. <title> عنوان الصفحة كلها في التاب. <thead> مجموعة صفوف العناوين. <legend> عنوان لمجموعة حقول جوه <fieldset> في الفورم."
+   },
+   {
+    "q": "Which attribute must you add to <video> so the user can play, pause and control the volume?",
+    "o": [
+     "controls",
+     "play",
+     "buttons",
+     "autoplay"
+    ],
+    "c": 0,
+    "e": "controls بتظهر شريط التحكم المدمج في البراوزر (تشغيل، إيقاف، صوت، ملء الشاشة). autoplay بتشغّل الفيديو تلقائيًا من غير ما تظهر أزرار، وكمان المتصفحات بتمنعها من غير mute. play و buttons مش attributes موجودة."
+   },
+   {
+    "q": "What does the <iframe> element do?",
+    "o": [
+     "It embeds another web page inside the current page",
+     "It creates an inline image",
+     "It adds a video player only",
+     "It defines a form field"
+    ],
+    "c": 0,
+    "e": "<iframe> بيفتح صفحة أو مستند تاني جوه إطار في الصفحة الحالية (زي فيديو يوتيوب أو خريطة جوجل)، وبيتحكم في حجمه بـwidth وheight وله عنوان بـtitle. الصور بتتعمل بـ<img>، والفيديو بـ<video>، وحقول الفورم بـ<input>. عشان الأمان في sandbox attribute بيقيّد صلاحيات المحتوى الجوّه."
+   },
+   {
+    "q": "What is the difference between placeholder and value on an <input>?",
+    "o": [
+     "placeholder is grey hint text that disappears when typing; value is the actual data sent with the form",
+     "placeholder is the data sent to the server; value is only a hint",
+     "Both send data, but placeholder sends only numbers",
+     "placeholder works only on passwords"
+    ],
+    "c": 0,
+    "e": "placeholder نص إرشادي باهت جوه الحقل وبيختفي أول ما المستخدم يكتب، ومش بيتبعت مع الفورم. value هي القيمة الفعلية للحقل، ولو المستخدم مكتبش حاجة بتتبعت زي ما هي. عشان كده مينفعش تحط بيانات مهمة في placeholder لأنها مش بتوصل للسيرفر."
+   }
+  ],
+  "n": 16
+ },
+ {
+  "id": "css1",
+  "title": "CSS — المحددات والتنسيق",
+  "src": "محاضرة 4 (CSS 1) + لاب 3 (CSS)",
+  "questions": [
+   {
+    "q": "CSS stands for:",
+    "o": [
+     "Cascading Style Sheets",
+     "Computer Style System",
+     "Creative Style Sheets",
+     "Cascading Simple Styles"
+    ],
+    "c": 0,
+    "e": "CSS = Cascading Style Sheets، أي أوراق أنماط متتالية. كلمة Cascading معناها إن فيه ترتيب أولوية (cascade) بيحكم مين يفوز لما أكتر من قاعدة تخص نفس العنصر. وظيفتها تنسيق الشكل (لون، خط، مسافات، تخطيط) منفصل عن المحتوى اللي في HTML. باقي الاختيارات بتشبه الاسم في الحروف بس."
+   },
+   {
+    "q": "What is the correct way to link an external CSS file inside <head>?",
+    "o": [
+     "<link rel=\"stylesheet\" href=\"style.css\">",
+     "<style src=\"style.css\">",
+     "<css href=\"style.css\">",
+     "<script src=\"style.css\">"
+    ],
+    "c": 0,
+    "e": "الربط الخارجي بيكون بـ<link> مع rel=\"stylesheet\" عشان البراوزر يعرف إن الملف CSS، وhref فيه مسار الملف. <style> بيتكتب جواها الكود نفسه مش مسار. <css> مش وسم موجود. <script> بيحمّل JavaScript مش CSS."
+   },
+   {
+    "q": "Which is the correct inline CSS syntax?",
+    "o": [
+     "<p style=\"color: red;\">Text<\/p>",
+     "<p css=\"color: red;\">Text<\/p>",
+     "<p style:color=red>Text<\/p>",
+     "<p color=\"red\">Text<\/p>"
+    ],
+    "c": 0,
+    "e": "الستايل المضمّن (inline) بيتكتب في attribute اسمها style، وجواها تصريحات (declarations) بالشكل property: value; زي color: red;. css مش attribute. النقطتين بعد style مش صح. color=\"red\" مش بتشتغل في HTML5 (كانت في HTML القديم) ومش CSS."
+   },
+   {
+    "q": "Which selector targets an element with class=\"box\"?",
+    "o": [
+     ".box",
+     "#box",
+     "box",
+     "*box"
+    ],
+    "c": 0,
+    "e": "النقطة (.) قبل الاسم بتختار بالـclass: .box، وبتنفع مع كذا عنصر في نفس الصفحة. الشباك (#) للـid: #box، والـid لازم يكون فريد. الاسم من غير أي علامة بيختار باسم الوسم (tag)، فـ box معناها وسم اسمه box. النجمة * محدّد عام لكل العناصر."
+   },
+   {
+    "q": "Which rule wins when a tag rule, a class rule and an id rule all target the same element?",
+    "o": [
+     "The id rule, then the class rule, then the tag rule",
+     "The tag rule, then the class rule, then the id rule",
+     "Whichever appears first in the file",
+     "All three cancel each other out"
+    ],
+    "c": 0,
+    "e": "ده ترتيب الأولوية (specificity): الـid أثقل من الـclass، والـclass أثقل من اسم الوسم. يعني #main > .card > p. لو الأولوية متساوية، اللي بييجي متأخر في الملف بيفوز. الستايل المضمّن inline في style attribute أقوى من كل المحددات دي، و!important فوق الكل."
+   },
+   {
+    "q": "Which selector matches every element on the page?",
+    "o": [
+     "*",
+     ".all",
+     "#all",
+     "all"
+    ],
+    "c": 0,
+    "e": "النجمة * هي universal selector وبتختار كل العناصر. .all بتختار عناصر class=\"all\"، و#all بتختار العنصر اللي id=\"all\"، و all بتختار وسوم اسمها all (مش موجودة في HTML). النجمة مفيدة في إعادة الضبط زي * { box-sizing: border-box; }."
+   },
+   {
+    "q": "What does the selector \"div p\" select?",
+    "o": [
+     "Every <p> inside a <div>, at any depth",
+     "Only a <p> that is a direct child of <div>",
+     "Every <div> that contains a <p>",
+     "A <div> and a <p> next to each other"
+    ],
+    "c": 0,
+    "e": "المسافة بين المحددين معناها descendant: أي <p> جوه <div> بأي عمق (ابن أو حفيد). لو عايز الابن المباشر بس بتكتب div > p. لو عايز اللي بعده على نفس المستوى بتكتب div + p. اللي بيتم تنسيقه هو الـ<p> الأخير في المحدد، مش الـ<div>."
+   },
+   {
+    "q": "Which selector applies the same rules to <h1> and <h2>?",
+    "o": [
+     "h1, h2",
+     "h1 + h2",
+     "h1 h2",
+     "h1 & h2"
+    ],
+    "c": 0,
+    "e": "الفاصلة (,) هي grouping: h1, h2 معناها طبّق القواعد على الاتنين. h1 h2 معناها <h2> جوه <h1> (نادر وغير منطقي). h1 + h2 معناها <h2> اللي جاي بعد <h1> مباشرة. h1 & h2 مش صيغة صحيحة في CSS."
+   },
+   {
+    "q": "Which is the correct CSS comment?",
+    "o": [
+     "/* comment */",
+     "// comment",
+     "<!-- comment -->",
+     "# comment"
+    ],
+    "c": 0,
+    "e": "تعليق CSS بين /* و */، وينفع يكون في سطر أو على كذا سطر. // مش تعليق في CSS (بيشتغل في JavaScript)، ولو كتبته البراوزر بيعتبره قاعدة غلط وممكن يلغي اللي بعده. <!-- --> تعليق HTML. # في CSS بداية كود لون hex زي #ff0000، مش تعليق."
+   },
+   {
+    "q": "Which line is written correctly?",
+    "o": [
+     "p { color: blue; font-size: 16px; }",
+     "p { color = blue, font-size = 16px }",
+     "p: color blue; font-size 16px",
+     "{ p color: blue }"
+    ],
+    "c": 0,
+    "e": "القاعدة بتتكوّن من محدد (p) وبعده بلوك بين { }، وجوه كل تصريح بالشكل property: value; بنقطتين وبفاصلة منقوطة في الآخر. علامة = مش مستخدمة في CSS. غياب الأقواس والنقطتين بيمنع القاعدة من الشغل. المحدد لازم يكون برّه الأقواس مش جواها."
+   },
+   {
+    "q": "Which color value produces pure green?",
+    "o": [
+     "#00ff00",
+     "#ff0000",
+     "#0000ff",
+     "#ffffff"
+    ],
+    "c": 0,
+    "e": "كود الـhex بيتكوّن من 6 خانات: أحمر ثم أخضر ثم أزرق (RGB)، وكل زوج من 00 لأff. فـ#00ff00 معناها أحمر صفر، أخضر كامل، أزرق صفر = أخضر نقي. #ff0000 أحمر، #0000ff أزرق، #ffffff أبيض (كل الألوان كاملة)."
+   },
+   {
+    "q": "In font-size: 2em, what is the size relative to?",
+    "o": [
+     "The font size of the parent element",
+     "The root (html) font size",
+     "The width of the viewport",
+     "The default browser size always"
+    ],
+    "c": 0,
+    "e": "em نسبية لحجم خط الأب (parent)، فلو الأب 16px تبقى 2em = 32px، وبتتراكم لو الأب نفسه بـem. rem نسبية لحجم خط الجذر <html>، وده اللي بيخليها أسهل في التحكم. vw نسبية لعرض الشاشة. مش معناها إنها دايمًا حجم البراوزر الافتراضي، لأنها بتتأثر بالأب."
+   },
+   {
+    "q": "Which property is used to center text horizontally inside its element?",
+    "o": [
+     "text-align: center;",
+     "align: center;",
+     "vertical-align: center;",
+     "text-center: true;"
+    ],
+    "c": 0,
+    "e": "text-align بيتحكم في محاذاة النص أفقيًا جوه العنصر (left, right, center, justify). align مش خاصية CSS صحيحة. vertical-align بيضبط محاذاة العناصر inline رأسيًا مش توسيط النص أفقيًا. text-center مش خاصية، ودي شكل كلاس في frameworks زي Tailwind."
+   },
+   {
+    "q": "Why do we write font-family: Arial, Helvetica, sans-serif;?",
+    "o": [
+     "To give the browser a fallback list: if the first font is missing it tries the next",
+     "To mix three fonts in one line of text",
+     "Because CSS requires exactly three fonts",
+     "To make the text bold"
+    ],
+    "c": 0,
+    "e": "قائمة الـfont-family بتقرأ من الشمال لليمين: البراوزر بيستخدم أول خط موجود عند المستخدم، ولو مش موجود بينتقل للي بعده، وآخر عنصر بيكون عائلة عامة (generic) زي sans-serif أو serif كضمان أخير. مفيش خلط خطوط في نفس النص، والعدد مش شرط، والتخانة (bold) بتيجي من font-weight."
+   },
+   {
+    "q": "Which pseudo-class styles an element while the mouse is over it?",
+    "o": [
+     ":hover",
+     "::hover",
+     ".hover",
+     ":mouse"
+    ],
+    "c": 0,
+    "e": ":hover من الـpseudo-classes (بنقطتين واحدة) وبتشتغل وقت مرور الماوس، زي a:hover { color: red; }. ::hover غلط لأن الشرطتين للـpseudo-elements زي ::before. .hover كلاس عادي مش بيتحرك مع الماوس. :mouse مش موجودة."
+   },
+   {
+    "q": "How do you give one element two classes?",
+    "o": [
+     "class=\"card wide\"",
+     "class=\"card, wide\"",
+     "class=\"card;wide\"",
+     "classes=\"card wide\""
+    ],
+    "c": 0,
+    "e": "الكلاسات بتتكتب في نفس الـclass attribute مفصولة بمسافة، والعنصر بياخد قواعد الاتنين مع بعض. الفاصلة (,) والفواصل المنقوطة مش صح في الـclass attribute (الفاصلة معناها حاجة تانية في المحددات بس). classes مش attribute موجودة، والاسم الصح class."
+   },
+   {
+    "q": "What is the main advantage of an external stylesheet over inline styles?",
+    "o": [
+     "One file styles many pages, and changing it updates all of them",
+     "It loads faster than any other method in every case",
+     "It allows CSS that inline styles cannot express",
+     "It removes the need for classes and ids"
+    ],
+    "c": 0,
+    "e": "الملف الخارجي بيُستخدم من كل صفحات الموقع بـ<link> واحد، فتعديل لون أو خط في مكان واحد بيسري على كل الصفحات، وكمان البراوزر بيكاشه (cache) فمش بيتحمّل كل مرة. الستايل المضمّن بيلزق في العنصر الواحد وبيكرر نفسه، وصعب تعدّله. الملف الخارجي مش بيلغي الحاجة للكلاسات ولا الـids."
+   }
+  ],
+  "n": 17
+ },
+ {
+  "id": "css2",
+  "title": "CSS — الصندوق والتخطيط والاستجابة",
+  "src": "محاضرة 5 (CSS 2) + لاب 3",
+  "questions": [
+   {
+    "q": "What is the correct order of the CSS box model from inside out?",
+    "o": [
+     "content, padding, border, margin",
+     "content, margin, border, padding",
+     "margin, border, padding, content",
+     "padding, content, border, margin"
+    ],
+    "c": 0,
+    "e": "الصندوق من الداخل للخارج: المحتوى (content)، وبعده الحشو الداخلي (padding) بين المحتوى والحدود، وبعده الحد (border)، وأخيرًا الهامش الخارجي (margin) اللي بيفصل العنصر عن اللي حواليه. الترتيب ده هو اللي بيحدد مين بيزود المسافة جوه ومين برّه."
+   },
+   {
+    "q": "What does padding: 10px 20px; mean?",
+    "o": [
+     "10px top and bottom, 20px left and right",
+     "10px left and right, 20px top and bottom",
+     "10px top only, 20px bottom only",
+     "10px inside, 20px outside the border"
+    ],
+    "c": 0,
+    "e": "لما تكتب قيمتين: الأولى للرأسي (top و bottom) والتانية للأفقي (left و right). فـ10px فوق وتحت و20px يمين وشمال. لو أربع قيم الترتيب بيبقى top right bottom left (عقارب الساعة). الـpadding كله جوه العنصر ومش بيفصل بينه وبين غيره — ده شغل الـmargin."
+   },
+   {
+    "q": "Which value makes an element's declared width include its padding and border?",
+    "o": [
+     "box-sizing: border-box;",
+     "box-sizing: content-box;",
+     "display: border-box;",
+     "width: auto;"
+    ],
+    "c": 0,
+    "e": "border-box معناها إن width اللي بتحددها بتحسب المحتوى + الـpadding + الـborder مع بعض، فالعنصر بيفضل بنفس العرض مهما زوّدت حشو أو حدود، وده اللي بيسهّل التخطيط. القيمة الافتراضية content-box بتخلي الـwidth للمحتوى بس، فالـpadding والـborder بيتضافوا ويوسّعوا العنصر. display: border-box مش قيمة صحيحة."
+   },
+   {
+    "q": "What is the difference between margin and padding?",
+    "o": [
+     "margin is space outside the border; padding is space inside it",
+     "margin is inside the border; padding is outside it",
+     "margin works only on text; padding works only on images",
+     "They are the same thing with different names"
+    ],
+    "c": 0,
+    "e": "الـmargin مسافة برّه الحد (border) بتفصل العنصر عن العناصر التانية، والـpadding مسافة جوه الحد بينه وبين المحتوى. عشان كده الـmargin ممكن يتلاشى (collapse) بين عنصرين رأسيًا، والـpadding بيوسّع خلفية العنصر لأنه جزء منه. الاتنين بيقبلوا قيم للجهات الأربع."
+   },
+   {
+    "q": "What is the difference between display: none and visibility: hidden?",
+    "o": [
+     "display: none removes the element from layout; visibility: hidden hides it but keeps its space",
+     "Both remove the element from layout",
+     "display: none hides it but keeps its space; visibility: hidden removes it",
+     "visibility: hidden deletes the element from the DOM"
+    ],
+    "c": 0,
+    "e": "display: none بيشيل العنصر من التخطيط تمامًا وكأنه مش موجود، فالعناصر التانية بتقرب مكانه. visibility: hidden بيخفيه لكن بيحتفظ بمكانه (space) فبيسيب فراغ. مفيش حاجة فيهم بتحذف العنصر من الـDOM؛ العنصر بيفضل موجود وبيتقري بالـJavaScript، وده اللي بيخلي إرجاعه سهل."
+   },
+   {
+    "q": "Which display value puts an element on its own line and lets it take the full available width?",
+    "o": [
+     "block",
+     "inline",
+     "inline-block",
+     "none"
+    ],
+    "c": 0,
+    "e": "block بيبدأ سطر جديد وبياخد العرض المتاح كله (إلا لو حددت width)، وده سلوك <div> و<p> و<h1>. inline بيمشي في نفس السطر وبعرض المحتوى بس، والـwidth/height بيتجاهلوا عليه. inline-block بيمشي في السطر لكن بيقبل width وheight. none بيخفي العنصر خالص."
+   },
+   {
+    "q": "An element with position: absolute is placed relative to:",
+    "o": [
+     "the nearest ancestor that has a position other than static",
+     "always the <body> element",
+     "always the browser viewport",
+     "its previous sibling element"
+    ],
+    "c": 0,
+    "e": "position: absolute بيتحدد بالنسبة لأقرب أب (ancestor) عنده position مش static (relative أو absolute أو fixed)، ولو مفيش أب كده بيرجع للصفحة كلها. عشان كده بنحط position: relative على الأب عشان نعمل نقطة ارتكاز. الـfixed هو اللي بيتحدد بالنسبة للشاشة (viewport) دايمًا."
+   },
+   {
+    "q": "Which position value keeps an element fixed on screen while the page scrolls?",
+    "o": [
+     "fixed",
+     "relative",
+     "absolute",
+     "static"
+    ],
+    "c": 0,
+    "e": "fixed بيثبّت العنصر بالنسبة للشاشة (viewport) فبيفضل في مكانه وانت بتعمل scroll، زي شريط التنقل الثابت أو زرار يرجع لفوق. relative بيزحزح العنصر عن مكانه الأصلي لكنه بيفضل جوه تدفّق الصفحة وبيتحرك معاها. absolute بيتحرك مع الأب. static هو الوضع الافتراضي ومش بيقبل top/left."
+   },
+   {
+    "q": "What does z-index control?",
+    "o": [
+     "Which element appears on top when elements overlap",
+     "The zoom level of the page",
+     "The order of elements in the HTML source",
+     "The horizontal position of an element"
+    ],
+    "c": 0,
+    "e": "z-index بيحدد ترتيب الطبقات على المحور Z (العمق): الرقم الأكبر بيظهر فوق. بيشتغل بس على العناصر اللي عندها position غير static (أو flex/grid items)، وبيتحسب جوه سياق الترتيب (stacking context) بتاع الأب. مش بيزوّم الصفحة ومش بيغيّر ترتيب الـHTML ولا المكان الأفقي."
+   },
+   {
+    "q": "Which property pushes content below a floated element?",
+    "o": [
+     "clear",
+     "float: none on the parent only",
+     "overflow: visible",
+     "display: block"
+    ],
+    "c": 0,
+    "e": "clear: left / right / both بتمنع العنصر إنه يلتف جنب العنصر العائم (float) وتنزّله تحته. float: none على الأب مش بتنضّف الأبناء، والحل الشائع لاحتواء العوام هو overflow: hidden أو clearfix على الأب. overflow: visible مش بتنضّف حاجة، و display: block لوحدها مش بتوقف الالتفاف."
+   },
+   {
+    "q": "In flexbox, which property aligns items along the main axis?",
+    "o": [
+     "justify-content",
+     "align-items",
+     "align-content",
+     "text-align"
+    ],
+    "c": 0,
+    "e": "justify-content بيوزّع العناصر على المحور الرئيسي (main axis)، واللي بيكون أفقي في flex-direction: row ورأسي في column. align-items بيشتغل على المحور المتقاطع (cross axis) للتوسيط الرأسي في row. align-content بيوزّع الصفوف لما يكون فيه أكتر من سطر. text-align للنص مش للـflex items."
+   },
+   {
+    "q": "In a row flex container, which property centers items vertically?",
+    "o": [
+     "align-items: center;",
+     "justify-content: center;",
+     "text-align: center;",
+     "vertical-align: middle;"
+    ],
+    "c": 0,
+    "e": "في flex-direction: row المحور الرئيسي أفقي، فالتوسيط الأفقي بـjustify-content والمحور المتقاطع رأسي، فتوسيطه بـalign-items: center. text-align بيوسّط النص جوه العنصر. vertical-align بيشتغل مع العناصر inline وخلایا الجداول، ومش بيوسّط flex items."
+   },
+   {
+    "q": "What is the default flex-direction?",
+    "o": [
+     "row",
+     "column",
+     "row-reverse",
+     "inline"
+    ],
+    "c": 0,
+    "e": "الافتراضي row: العناصر بتترتب في سطر أفقي من الشمال لليمين (أو من اليمين للشمال في صفحة rtl). column بيخليهم فوق بعض رأسيًا. row-reverse بيعكس الاتجاه. inline مش قيمة لـflex-direction أصلًا."
+   },
+   {
+    "q": "Which media query applies styles only on screens up to 600px wide?",
+    "o": [
+     "@media (max-width: 600px) { ... }",
+     "@media screen = 600px { ... }",
+     "@media max-width 600px { ... }",
+     "@media (width: 600px) { ... }"
+    ],
+    "c": 0,
+    "e": "الصيغة الصح @media (max-width: 600px) معناها: طبّق الستايل ده لما عرض الشاشة 600px أو أقل، وده أساس التصميم المتجاوب (responsive) للموبايل. علامة = غلط جوه الشرط، والأقواس حوالين الشرط ضرورية. (width: 600px) بتشتغل على عرض 600 بالظبط بس، مش أقل منه، فمش هيغيّر الموبايل الأصغر."
+   },
+   {
+    "q": "Which property rounds the corners of a box?",
+    "o": [
+     "border-radius",
+     "border-corner",
+     "corner-radius",
+     "box-round"
+    ],
+    "c": 0,
+    "e": "border-radius بتدوّر الزوايا، وبتاخد قيمة واحدة لكل الزوايا أو أربع قيم بالترتيب، ولو القيمة 50% على مربع بيتحول دايرة. border-corner و corner-radius و box-round مش خصائص CSS موجودة."
+   },
+   {
+    "q": "What does overflow: hidden; do on a fixed-size container?",
+    "o": [
+     "It clips any content that goes outside the container's box",
+     "It hides the whole element from the page",
+     "It adds a scrollbar automatically",
+     "It shrinks the font to fit the content"
+    ],
+    "c": 0,
+    "e": "overflow: hidden بيقص أي محتوى خارج حدود الصندوق، ومش بيعرض scrollbar. لو عايز المستخدم يوصل للمحتوى بتمرير بتستخدم overflow: auto أو scroll. العنصر نفسه بيفضل ظاهر (مش زي display: none)، والخط مش بيتصغّر تلقائيًا."
+   },
+   {
+    "q": "Which is the best way to keep an image from overflowing its container on a phone?",
+    "o": [
+     "img { max-width: 100%; height: auto; }",
+     "img { width: 1000px; }",
+     "img { position: fixed; }",
+     "img { display: none; }"
+    ],
+    "c": 0,
+    "e": "max-width: 100% بتخلي الصورة تصغر لما الحاوية تبقى أصغر من عرضها الأصلي، و height: auto بتحافظ على نسبة الأبعاد (aspect ratio) فمش بتتشوه. عرض ثابت بالبكسل بيكسر الشاشات الصغيرة. position: fixed مش ليها علاقة بالحجم. display: none بتخفي الصورة خالص."
+   }
+  ],
+  "n": 17
+ },
+ {
+  "id": "js1",
+  "title": "JavaScript — الأساسيات والأنواع",
+  "src": "محاضرات 6–7 (JavaScript 1–2) + لاب 5 (Introduction to JavaScript)",
+  "questions": [
+   {
+    "q": "Which tag is used to write JavaScript inside an HTML page?",
+    "o": [
+     "<script>",
+     "<javascript>",
+     "<js>",
+     "<code>"
+    ],
+    "c": 0,
+    "e": "<script> هو الوسم اللي بيحمّل ويشغّل الـJavaScript، وبتكتب الكود جواه أو تربطه بملف خارجي بـsrc=\"app.js\". <javascript> و <js> مش وسوم موجودة. <code> مجرد وسم HTML لعرض نص بشكل كود على الصفحة، ومش بينفّذ أي JavaScript."
+   },
+   {
+    "q": "Which attribute loads an external JavaScript file?",
+    "o": [
+     "src",
+     "href",
+     "link",
+     "file"
+    ],
+    "c": 0,
+    "e": "في <script src=\"app.js\"><\/script> بنستخدم src بمسار الملف، ولما تحدد src بيتجاهل البراوزر أي كود مكتوب جوه الوسم. href للينكات وملفات CSS، link مش attribute، file مش موجودة. وده نفس الفرق اللي بين <a href> و<img src>."
+   },
+   {
+    "q": "What is the main difference between let and var?",
+    "o": [
+     "let is block-scoped; var is function-scoped",
+     "var is block-scoped; let is global only",
+     "let cannot be changed after assignment",
+     "They are exactly the same"
+    ],
+    "c": 0,
+    "e": "المتغير المعرّف بـlet بيبقى محصور جوه البلوك { } اللي اتكتب فيه، فمش بيتسرّب برّه، وده اللي بيقلل الأخطاء. var نطاقه الدالة كلها (function scope) وبيترفع (hoisting) فممكن توصله قبل تعريفه بقيمة undefined. let ينفع تعيد إسناد قيمة له، وده اللي بيفرقها عن const."
+   },
+   {
+    "q": "What happens with const x = 5; x = 10;",
+    "o": [
+     "TypeError: you cannot reassign a const",
+     "x becomes 10",
+     "x becomes undefined",
+     "A new variable x is created"
+    ],
+    "c": 0,
+    "e": "const بيمنع إعادة الإسناد (reassignment)، فمحاولة تغييره بترمي TypeError. لكن ده لا يعني إن القيمة نفسها متجمّدة: لو const على object أو array تقدر تعدّل خصائصه أو تضيف عناصر، اللي ممنوع هو تغيير المرجع نفسه. في المثال ده مجرد إسناد جديد، فبيفشل."
+   },
+   {
+    "q": "What does typeof \"10\" return?",
+    "o": [
+     "\"string\"",
+     "\"number\"",
+     "\"boolean\"",
+     "\"undefined\""
+    ],
+    "c": 0,
+    "e": "العلامات المزدوجة \"10\" بتخلي القيمة نص (string) حتى لو شكلها رقم، فـtypeof بيرجّع \"string\". الـnumber بيبقى من غير علامات: 10. الـboolean قيمته true أو false بس. undefined معناها متغير متعرّفش أو دالة مش بترجّع حاجة، ومش حالة الرقم المكتوب كنص."
+   },
+   {
+    "q": "What is the difference between == and === ?",
+    "o": [
+     "== compares values after type conversion; === compares value and type",
+     "=== compares values only; == compares types only",
+     "== is for numbers; === is for strings",
+     "There is no difference"
+    ],
+    "c": 0,
+    "e": "== هو loose equality وبيعمل تحويل نوع (type coercion) قبل المقارنة، فـ5 == \"5\" بترجّع true. === هو strict equality وبيشترط نفس النوع ونفس القيمة، فـ5 === \"5\" بترجّع false. الأفضل دايمًا === لأنه بيمنع مفاجآت التحويل التلقائي."
+   },
+   {
+    "q": "What is the result of \"5\" + 3 ?",
+    "o": [
+     "\"53\"",
+     "8",
+     "53 as a number",
+     "NaN"
+    ],
+    "c": 0,
+    "e": "علامة + مع نص بيعمل دمج (concatenation) مش جمع: البراوزر بيحوّل الرقم 3 لنص ويضمه، فالناتج \"53\" كنص. لو عايز جمع رقمي لازم تحوّل النص الأول بـNumber(\"5\") أو parseInt. ملحوظة إن المعامل - بيعمل العكس وبيحوّل للنوع الرقمي."
+   },
+   {
+    "q": "What is the result of \"10\" - 4 ?",
+    "o": [
+     "6",
+     "\"104\"",
+     "NaN",
+     "Error"
+    ],
+    "c": 0,
+    "e": "علامة - مالهاش معنى مع النصوص، فالـJavaScript بتحوّل النصين لأرقام وتطرح، فالناتج 6 كرقم. الدمج بيحصل مع + بس لأنها كمان بتعمل concatenation. لو النص مش رقمي زي \"abc\" - 4 كان الناتج NaN، لكن \"10\" نص رقمي فبيتحوّل عادي."
+   },
+   {
+    "q": "What is the result of 17 % 5 ?",
+    "o": [
+     "2",
+     "3",
+     "3.4",
+     "12"
+    ],
+    "c": 0,
+    "e": "علامة % هي باقي القسمة (modulus) مش النسبة المئوية: 17 ÷ 5 = 3 والباقي 2، فالناتج 2. لو كانت قسمة عادية / كان الناتج 3.4. الطرح 17 - 5 = 12 حاجة تانية. المودلس بيستخدم كتير لمعرفة الزوجي والفردي (x % 2) ولدوران الأرقام."
+   },
+   {
+    "q": "Which values are falsy in JavaScript?",
+    "o": [
+     "0, \"\", null, undefined, NaN, false",
+     "0 and false only",
+     "\"0\", [], {} , false",
+     "Only null and undefined"
+    ],
+    "c": 0,
+    "e": "القيم الفالسية (falsy) في الشرط هي: false و 0 و -0 و \"\" (نص فاضي) و null و undefined و NaN. أي حاجة تانية بتعتبر truthy، وأشهرها النص \"0\" (نص فيه حرف صفر فمش فاضي) والمصفوفة [] والكائن {} — دول truthy ولو شكلهم فاضي، وده مصدر غلط شائع."
+   },
+   {
+    "q": "Which function shows a message box and waits for the user to click OK?",
+    "o": [
+     "alert()",
+     "console.log()",
+     "prompt()",
+     "document.write()"
+    ],
+    "c": 0,
+    "e": "alert() بيظهر نافذة رسالة فيها زرار OK وبيوقف التنفيذ لحد ما المستخدم يضغطه. console.log() بيكتب في كونسول المطوّر مش للمستخدم. prompt() بيسأل وياخد إدخال، مش مجرد رسالة. document.write() بيكتب في الصفحة نفسها وبيشتغل بشكل محدود بعد تحميل الصفحة."
+   },
+   {
+    "q": "Which function asks the user to type a value and returns it as a string?",
+    "o": [
+     "prompt()",
+     "alert()",
+     "confirm()",
+     "parseInt()"
+    ],
+    "c": 0,
+    "e": "prompt() بيظهر مربع إدخال وبيرجّع اللي المستخدم كتبه كنص (string)، أو null لو ضغط Cancel — وده مهم: لو المستخدم كتب 5 هيرجع \"5\" نص، فلازم تحوّله بـNumber لو عايز تحسب. alert() مجرد رسالة، confirm() بيرجّع true/false، parseInt() بتحوّل نص لرقم مش بتسأل."
+   },
+   {
+    "q": "Which is a single-line comment in JavaScript?",
+    "o": [
+     "// comment",
+     "<!-- comment -->",
+     "/* comment */",
+     "# comment"
+    ],
+    "c": 0,
+    "e": "// بيعلّق باقي السطر، و /* */ بيعلّق كتلة كاملة ممكن تمتد على كذا سطر. <!-- --> تعليق HTML ومش بيتجاهله الـJavaScript في كل السياقات (بيتعامل معاه بشكل غريب). # مش تعليق في JS (بتستخدم في Python)."
+   },
+   {
+    "q": "Is JavaScript case-sensitive?",
+    "o": [
+     "Yes: userName and username are two different variables",
+     "No: it ignores letter case",
+     "Only inside functions",
+     "Only for keywords like if and for"
+    ],
+    "c": 0,
+    "e": "الـJavaScript حساسة لحالة الحروف (case-sensitive): userName و username و UserName ثلاث متغيرات مختلفة، وكذلك document.write تختلف عن Document.write. نفس القاعدة بتنطبق على أسماء الدوال والكلاسات. الحاجة الوحيدة غير الحساسة تقريبًا هي أسماء وسوم HTML لما تختارها بالـCSS."
+   },
+   {
+    "q": "What is the difference between null and undefined?",
+    "o": [
+     "undefined means a variable has no value assigned yet; null is an intentional empty value set by the programmer",
+     "They are exactly the same",
+     "null is a string; undefined is a number",
+     "undefined can only appear in arrays"
+    ],
+    "c": 0,
+    "e": "undefined معناها إن الحاجة مش متعرّفة أو مش معمولها إسناد (متغير من غير قيمة، دالة من غير return، خاصية مش موجودة)، والـJavaScript بتحطها تلقائيًا. null قيمة فاضية بيحطها المطوّر بنفسه عشان يقول «مفيش قيمة عن قصد». الاتنين falsy، لكن typeof undefined = \"undefined\" و typeof null = \"object\" (حالة قديمة معروفة في اللغة)."
+   },
+   {
+    "q": "What is the correct way to build a string with a variable using a template literal?",
+    "o": [
+     "`Hello ${name}`",
+     "\"Hello ${name}\"",
+     "\"Hello \" + ${name}",
+     "`Hello + name`"
+    ],
+    "c": 0,
+    "e": "الـtemplate literal بيتكتب بين علامتي backtick (`) مش علامات تنصيص عادية، والـ${ } جواها بتقيّم المتغير أو التعبير وتحوّله لنص. لو استخدمت \" \" الـ${} هتتطبع حرفيًا كنص. \"Hello \" + ${name} غلط نحويًا لأن ${} برّه template literal. `Hello + name` هتطبع الكلمة name مش قيمتها."
+   }
+  ],
+  "n": 16
+ },
+ {
+  "id": "js2",
+  "title": "JavaScript — التحكم والدوال والمصفوفات والكائنات",
+  "src": "محاضرات 7–8 (JavaScript 2–3) + لاب 6 (Data Types, Functions, Arrays)",
+  "questions": [
+   {
+    "q": "In a switch statement, what happens if you forget break?",
+    "o": [
+     "Execution falls through and runs the next case's code too",
+     "The switch throws a syntax error",
+     "Only the first case runs and the rest are skipped",
+     "The default case runs instead"
+    ],
+    "c": 0,
+    "e": "من غير break، التنفيذ بيكمّل (fall-through) في كود الحالات اللي بعدها لحد ما يلاقي break أو يخلص الـswitch، فبيتنفّذ أكتر من حالة بالغلط. مفيش syntax error، والبرنامج بيكمل عادي لكن بمنطق غلط. لو عايز تجمّع كذا حالة على نفس الكود بتسيب الـbreak عن قصد، غير كده حطه بعد كل حالة."
+   },
+   {
+    "q": "Which loop is guaranteed to run at least once, even if its condition is false from the start?",
+    "o": [
+     "do...while",
+     "while",
+     "for",
+     "for...of"
+    ],
+    "c": 0,
+    "e": "الـdo...while بيعمل البلوك الأول وبعدين يختبر الشرط، فبيتنفّذ مرة على الأقل حتى لو الشرط false من الأول. while و for بيختبروا الشرط قبل التنفيذ فممكن مايشتغلوش خالص لو الشرط false. for...of بيلف على عناصر مصفوفة أو iterable ولو فاضية مش هيتنفّذ."
+   },
+   {
+    "q": "How many times does this loop run: for (let i = 0; i < 5; i++) ?",
+    "o": [
+     "5 times (i = 0,1,2,3,4)",
+     "4 times",
+     "6 times",
+     "Infinite loop"
+    ],
+    "c": 0,
+    "e": "البداية من 0 والشرط i < 5، فالـi بياخد 0 و1 و2 و3 و4، وبعدها يبقى 5 فيفشل الشرط ويقف — يعني 5 لفات. لو الشرط كان i <= 5 كان هيبقى 6 لفات. لو نسيت i++ (خطوة الزيادة) هيفضل i = 0 للأبد ويبقى infinite loop."
+   },
+   {
+    "q": "Which loop is best for reading every value of an array one by one?",
+    "o": [
+     "for...of",
+     "for...in",
+     "do...while",
+     "switch"
+    ],
+    "c": 0,
+    "e": "for...of بيلف على قيم المصفوفة مباشرة (value) وده أنضف وأسهل في القراءة. for...in بيلف على المفاتيح/الـindexes كنصوص، وده مناسب للكائنات (objects) أكتر، وبيجيب أرقام نصية مش القيم. do...while و while مش متخصصين في المصفوفات، و switch مش تكرار أصلًا."
+   },
+   {
+    "q": "What does a function return if it has no return statement?",
+    "o": [
+     "undefined",
+     "null",
+     "0",
+     "It throws an error"
+    ],
+    "c": 0,
+    "e": "أي دالة في JavaScript من غير return (أو بتنفّذ return; من غير قيمة) بترجّع undefined تلقائيًا. مش null لأن null قيمة بيحطها المطوّر بنفسه. مش 0 ومفيش خطأ — الاستدعاء بيكمل عادي والقيمة اللي بترجع بتستخدم على إنها undefined."
+   },
+   {
+    "q": "What is the difference between a parameter and an argument?",
+    "o": [
+     "A parameter is the name in the function definition; an argument is the actual value passed when calling it",
+     "An argument is the name in the definition; a parameter is the value passed",
+     "They are both the same thing",
+     "Parameters exist only in arrow functions"
+    ],
+    "c": 0,
+    "e": "الـparameter هو المتغير اللي بتكتبه في تعريف الدالة: function add(a, b) — هنا a وb parameters. الـargument هو القيمة الحقيقية اللي بتبعت وقت الاستدعاء: add(2, 3) — هنا 2 و3 arguments. نفس المفهوم موجود في كل أنواع الدوال، مش في الـarrow بس."
+   },
+   {
+    "q": "Which is a correct arrow function that adds two numbers?",
+    "o": [
+     "const add = (a, b) => a + b;",
+     "const add = (a, b) -> a + b;",
+     "function add(a, b) => a + b;",
+     "const add = a, b => { a + b };"
+    ],
+    "c": 0,
+    "e": "الـarrow function بتتكتب بالشكل (parameters) => body، ولو الجسم تعبير واحد بيرجع تلقائيًا من غير return ولا أقواس. علامة -> مش صحيحة في JS. الخلط بين كلمة function والـ=> غلط نحويًا. في الاختيار الأخير الأقواس حوالين الـparameters ناقصة، والجسم بين { } من غير return فمش بيرجّع حاجة."
+   },
+   {
+    "q": "In an array, what does arr[arr.length - 1] give you?",
+    "o": [
+     "The last element",
+     "The first element",
+     "The length of the array",
+     "undefined always"
+    ],
+    "c": 0,
+    "e": "الفهرسة (index) بتبدأ من 0، فآخر عنصر فهرسه length - 1. لو المصفوفة فيها 5 عناصر، آخر واحد عند index 4. أول عنصر هو arr[0]. arr.length بترجّع العدد مش عنصر. بترجّع undefined بس لو المصفوفة فاضية، مش في الحالة العادية."
+   },
+   {
+    "q": "Which method adds an element to the end of an array?",
+    "o": [
+     "push()",
+     "pop()",
+     "shift()",
+     "unshift()"
+    ],
+    "c": 0,
+    "e": "push() بيضيف في آخر المصفوفة وبيرجّع الطول الجديد. pop() بيشيل من الآخر. shift() بيشيل من الأول. unshift() بيضيف في الأول. الاتنين اللي بيضيفوا (push وunshift) بيرجّعوا الطول، والاتنين اللي بيشيلوا (pop وshift) بيرجّعوا العنصر اللي اتشال."
+   },
+   {
+    "q": "Which method removes and returns the first element of an array?",
+    "o": [
+     "shift()",
+     "pop()",
+     "push()",
+     "slice()"
+    ],
+    "c": 0,
+    "e": "shift() بيشيل أول عنصر وبيرجّعه، وبيزحزح باقي العناصر لفهرسة أقل. pop() بيشيل من الآخر. push() بيضيف في الآخر. slice() بيرجّع نسخة من جزء من المصفوفة من غير ما يغيّر الأصلية — يعني مش بيحذف."
+   },
+   {
+    "q": "What is the difference between slice() and splice()?",
+    "o": [
+     "slice() returns a copy of part of the array without changing it; splice() changes the original array",
+     "slice() changes the original; splice() copies it",
+     "Both delete the same number of elements",
+     "slice() works only on strings"
+    ],
+    "c": 0,
+    "e": "slice(start, end) بيقص نسخة جديدة من غير ما يلمس الأصل، والنهاية مش داخلة. splice(start, deleteCount, ...items) بيعدّل المصفوفة الأصلية: بيحذف ويضيف في نفس المكان، وبيرجّع العناصر المحذوفة. عشان كده splice أخطر لأن تعديله دايم، وslice آمن للنسخ. slice بيشتغل على المصفوفات والنصوص الاتنين."
+   },
+   {
+    "q": "What does [\"a\", \"b\", \"c\"].join(\"-\") return?",
+    "o": [
+     "\"a-b-c\"",
+     "[\"a-b-c\"]",
+     "\"abc\"",
+     "Error"
+    ],
+    "c": 0,
+    "e": "join() بيحوّل عناصر المصفوفة لنص واحد وبيحط الفاصل اللي تحدده بينهم، فالناتج \"a-b-c\" كنص. لو ناديته من غير فاصل join() بيحط فاصلة عادية \"a,b,c\". الناتج نص مش مصفوفة، ومفيش خطأ حتى لو المصفوفة فيها أرقام لأنها بتتحوّل لنص."
+   },
+   {
+    "q": "What does filter() return?",
+    "o": [
+     "A new array containing only the elements that pass the test",
+     "The first element that passes the test",
+     "true or false only",
+     "The number of matching elements"
+    ],
+    "c": 0,
+    "e": "filter() بيمشي على كل عنصر ويحتفظ باللي الدالة بترجّع له true، وبيرجّع مصفوفة جديدة — والأصلية ماتتغيّرش. أول عنصر مطابق بس هو شغل find(). القيمة true/false لوحدها شغل some() أو every(). عدد العناصر بيجيبها length على الناتج."
+   },
+   {
+    "q": "What does map() do to an array?",
+    "o": [
+     "It returns a new array with each element transformed by the callback",
+     "It removes elements that fail a test",
+     "It sorts the array in place",
+     "It sums all the elements"
+    ],
+    "c": 0,
+    "e": "map() بينفّذ الدالة على كل عنصر وبيرجّع مصفوفة جديدة بنفس الطول فيها النواتج، زي [1,2,3].map(x => x * 2) = [2,4,6]. الأصلية ماتتغيّرش. إزالة العناصر شغل filter(). الترتيب شغل sort(). الجمع بيتم بـreduce() أو loop."
+   },
+   {
+    "q": "Given const user = { name: \"Ali\", age: 20 }; how do you read the name?",
+    "o": [
+     "user.name",
+     "user(name)",
+     "user->name",
+     "user[name]"
+    ],
+    "c": 0,
+    "e": "الوصول لخاصية الكائن بيتم بالنقطة user.name، أو بالأقواس المربعة بنص: user[\"name\"]. الأقواس العادية user(name) بتستدعي دالة مش بتقرأ خاصية. -> مش صيغة JS. user[name] من غير علامات تنصيص بتدوّر على متغير اسمه name مش على الخاصية، فغالبًا هترجّع undefined."
+   },
+   {
+    "q": "What does Math.floor(Math.random() * 10) return?",
+    "o": [
+     "An integer from 0 to 9",
+     "An integer from 1 to 10",
+     "A decimal between 0 and 10",
+     "A random element of an array"
+    ],
+    "c": 0,
+    "e": "Math.random() بترجّع كسر من 0 لأقل من 1، فلو ضربتها في 10 بتديك من 0 لأقل من 10. Math.floor بتقرّب لتحت لأقرب عدد صحيح، فالناتج من 0 لـ9. لو عايز من 1 لـ10 بتضيف 1: Math.floor(Math.random()*10) + 1. من غير floor هيفضل كسر عشري."
+   },
+   {
+    "q": "What does parseInt(\"42px\") return?",
+    "o": [
+     "42",
+     "NaN",
+     "\"42px\"",
+     "0"
+    ],
+    "c": 0,
+    "e": "parseInt بتحوّل من أول النص لحد أول حرف مش رقمي، فبتاخد 42 وتسيب px، والناتج 42 كرقم. لو النص يبدأ بحروف زي \"px42\" كانت هترجّع NaN لأنها مش بتكمّل البحث جوه النص. Number(\"42px\") بترجّع NaN لأنها بتشترط النص كله رقم. الناتج رقم مش نص."
+   }
+  ],
+  "n": 17
+ },
+ {
+  "id": "js3",
+  "title": "JavaScript — الـDOM والأحداث",
+  "src": "محاضرات 8–9 (JavaScript 3–4) + لاب 6",
+  "questions": [
+   {
+    "q": "What does document.getElementById(\"title\") return if no element has that id?",
+    "o": [
+     "null",
+     "undefined",
+     "An empty string",
+     "It throws an error"
+    ],
+    "c": 0,
+    "e": "لو مفيش عنصر بالـid ده، getElementById بترجّع null — مش undefined، ومش خطأ. عشان كده قبل ما تتعامل مع النتيجة لازم تتشيك: if (el) { ... }، وإلا هتاخد TypeError لما تحاول تقرأ خاصية من null. لو العنصر موجود بترجّع العنصر نفسه (مش مصفوفة) لأن الـid فريد."
+   },
+   {
+    "q": "What is the difference between querySelector and querySelectorAll?",
+    "o": [
+     "querySelector returns the first match; querySelectorAll returns all matches as a NodeList",
+     "querySelector returns all matches; querySelectorAll returns the first",
+     "Both return the first match",
+     "querySelectorAll works only on ids"
+    ],
+    "c": 0,
+    "e": "querySelector بيقبل أي محدد CSS (زي \".card\" أو \"#main p\") وبيرجّع أول عنصر مطابق بس، أو null. querySelectorAll بيرجّع كل المطابقات في NodeList بيلف عليها بـforEach أو for...of. مش العكس، والاتنين بيقبلوا محددات CSS كاملة مش ids بس."
+   },
+   {
+    "q": "Which property sets the plain text inside an element without interpreting HTML?",
+    "o": [
+     "textContent",
+     "innerHTML",
+     "innerText",
+     "outerHTML"
+    ],
+    "c": 0,
+    "e": "textContent بيحط النص كما هو، وأي وسوم جواه بتظهر كنص عادي — وده الأأمن لأنه بيمنع حقن HTML. innerHTML بيفسّر الوسوم وينشئ عناصر جديدة، وده اللي بيسهّل هجمات XSS لو النص جاي من المستخدم. innerText بيقرأ النص المعروض بعد التنسيق ومش مناسب للكتابة، وouterHTML بيستبدل العنصر نفسه بوسمه."
+   },
+   {
+    "q": "How do you change an element's text color with JavaScript?",
+    "o": [
+     "el.style.color = \"red\";",
+     "el.color = \"red\";",
+     "el.style = \"red\";",
+     "el.css.color = \"red\";"
+    ],
+    "c": 0,
+    "e": "خصائص CSS اللي فيها شرطة بتتكتب في JS بـcamelCase جوه style: el.style.color، و background-color تبقى el.style.backgroundColor. el.color مش خاصية للعنصر. el.style = \"red\" بيمسح كل الستايل المضمّن. el.css مش موجود."
+   },
+   {
+    "q": "Which method adds a class to an element?",
+    "o": [
+     "el.classList.add(\"active\")",
+     "el.class.add(\"active\")",
+     "el.className(\"active\")",
+     "el.addClass(\"active\")"
+    ],
+    "c": 0,
+    "e": "classList هي الـAPI الحديثة للكلاسات: add و remove و toggle و contains. el.class مش موجودة. className خاصية نصية، بتستبدل الكلاس كله لو أسندت لها، ومش دالة فـclassName(\"active\") غلط. addClass من jQuery مش JavaScript خالص."
+   },
+   {
+    "q": "Which lines create a new element and put it inside a container?",
+    "o": [
+     "const li = document.createElement(\"li\"); container.appendChild(li);",
+     "const li = document.newElement(\"li\"); container.append(li);",
+     "const li = document.create(\"li\"); container.push(li);",
+     "container.innerHTML.create(\"li\");"
+    ],
+    "c": 0,
+    "e": "الطريقة الصح: document.createElement بتعمل العنصر في الذاكرة (مش على الصفحة)، وبعدين appendChild (أو append) بتحطه جوه الأب فيظهر. document.newElement و document.create مش موجودين. push بتاعة المصفوفات مش الـDOM. innerHTML بياخد نص HTML ومش دالة لإنشاء عنصر."
+   },
+   {
+    "q": "Which is the modern way to attach a click handler to a button?",
+    "o": [
+     "btn.addEventListener(\"click\", handler);",
+     "btn.onClick(handler);",
+     "btn.addEventListener(handler);",
+     "btn.click = handler();"
+    ],
+    "c": 0,
+    "e": "addEventListener بياخد نوع الحدث كنص الأول (\"click\") وبعده الدالة، وممكن تضيف أكتر من مستمع لنفس الحدث. btn.onClick(handler) بتستدعيها فورًا ومش طريقة ربط. من غير اسم الحدث addEventListener مش هتعرف تسمع لإيه. btn.click = handler() بتشغّل الدالة على طول وبتحط ناتجها مكان المستمع."
+   },
+   {
+    "q": "What does event.preventDefault() do?",
+    "o": [
+     "It stops the browser's default action, such as a form submitting or a link navigating",
+     "It stops the event from reaching child elements",
+     "It removes the element from the page",
+     "It disables the button permanently"
+    ],
+    "c": 0,
+    "e": "preventDefault بتمنع السلوك الافتراضي للحدث: إرسال الفورم (submit) أو فتح اللينك (click على <a>)، وده اللي بيسمح تتحقق من البيانات بالـJavaScript الأول. وقف انتشار الحدث للأب هو stopPropagation. العنصر مش بيتشال، والزرار مش بيتعطّل — ده بـdisabled."
+   },
+   {
+    "q": "How do you read what the user typed in <input id=\"name\">?",
+    "o": [
+     "document.getElementById(\"name\").value",
+     "document.getElementById(\"name\").text",
+     "document.getElementById(\"name\").innerHTML",
+     "document.getElementById(\"name\").innerText"
+    ],
+    "c": 0,
+    "e": "قيمة حقل الإدخال بتتقرأ من خاصية value، وهي اللي بتتحول لنص دايمًا. text و innerText مش خصائص للحقول. innerHTML خاصية العناصر اللي جواها محتوى HTML ومش هي اللي فيها النص المكتوب في الحقل، فلو استخدمتها هتلاقيها فاضية أو غلط."
+   },
+   {
+    "q": "Where should you run code that needs the whole page to be loaded first?",
+    "o": [
+     "Inside a DOMContentLoaded listener, or in a script placed at the end of <body>",
+     "At the top of <head> before any HTML",
+     "Inside a <style> block",
+     "In the <title> element"
+    ],
+    "c": 0,
+    "e": "لو الكود اشتغل قبل ما العناصر تتحمّل، getElementById هترجّع null. الحل: document.addEventListener(\"DOMContentLoaded\", fn) أو تحط <script> في آخر الـ<body> فالعناصر تكون موجودة. في الـ<head> من غير defer/async خطر. <style> و <title> مكانهم مش للجافاسكريبت."
+   },
+   {
+    "q": "What is the difference between setTimeout and setInterval?",
+    "o": [
+     "setTimeout runs the function once after a delay; setInterval repeats it every interval",
+     "setInterval runs once; setTimeout repeats",
+     "Both run once",
+     "setTimeout repeats forever"
+    ],
+    "c": 0,
+    "e": "setTimeout(fn, 1000) بتنفّذ مرة واحدة بعد ثانية. setInterval(fn, 1000) بتكرّر كل ثانية لحد ما توقفها بـclearInterval، وده اللي بيستخدم في الساعة أو العدّاد. الاتنين بيرجّعوا id تقدر تلغي بيه التنفيذ (clearTimeout / clearInterval)."
+   },
+   {
+    "q": "Which is correct for saving a value in localStorage?",
+    "o": [
+     "localStorage.setItem(\"name\", \"Ali\")",
+     "localStorage.save(\"name\", \"Ali\")",
+     "localStorage.set(\"name\", \"Ali\")",
+     "localStorage.push(\"Ali\")"
+    ],
+    "c": 0,
+    "e": "الـAPI هو setItem(key, value) للكتابة و getItem(key) للقراءة و removeItem(key) للحذف. save و set و push مش موجودين. مهم كمان إن localStorage بيخزّن نصوص بس، فلو عايز تخزّن object لازم JSON.stringify قبل الحفظ و JSON.parse بعد القراءة."
+   },
+   {
+    "q": "Which method reads an attribute such as data-id from an element?",
+    "o": [
+     "el.getAttribute(\"data-id\")",
+     "el.attribute(\"data-id\")",
+     "el.getProp(\"data-id\")",
+     "el.dataset.read(\"data-id\")"
+    ],
+    "c": 0,
+    "e": "getAttribute(\"data-id\") بترجّع قيمة الـattribute كنص، والكتابة بـsetAttribute، والحذف بـremoveAttribute. attribute و getProp مش دوال. في dataset فيه اختصار للـdata-* فقط وبيرجّع خاصية: el.dataset.id، ومفيش دالة اسمها dataset.read."
+   },
+   {
+    "q": "Which condition correctly checks that an input is not empty?",
+    "o": [
+     "if (input.value.trim() === \"\") { /* empty */ }",
+     "if (input.value = \"\") { /* empty */ }",
+     "if (input.value == null) { /* empty */ }",
+     "if (input.empty) { /* empty */ }"
+    ],
+    "c": 0,
+    "e": "الحقل الفاضي قيمته نص فاضي \"\"، و trim() بتشيل المسافات، فلو بعد الـtrim لسه \"\" يبقى الحقل فاضي فعليًا — ده أشهر تحقق في الفورمات. علامة = إسناد مش مقارنة وهتمسح القيمة. الحقل الفاضي مش null (بيبقى null لو العنصر نفسه مش موجود). input.empty مش خاصية موجودة."
+   }
+  ],
+  "n": 14
+ }
+];
+const LETTERS = ['A','B','C','D'];
+const $ = (id) => document.getElementById(id);
+const state = { sec:'all', answers:{}, shuffle:false, order:null };
+
+function allQuestions(){
+  const out = [];
+  DATA.forEach(s => s.questions.forEach(q => out.push({s, q})));
+  return out;
+}
+function currentSet(){
+  const set = state.sec === 'all'
+    ? DATA.map(s => ({s, qs: s.questions.slice()}))
+    : DATA.filter(s => s.id === state.sec).map(s => ({s, qs: s.questions.slice()}));
+  if (state.shuffle) set.forEach(g => { for (let i = g.qs.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [g.qs[i], g.qs[j]] = [g.qs[j], g.qs[i]]; } });
+  return set;
+}
+function totalOf(set){ return set.reduce((n, g) => n + g.qs.length, 0); }
+
+function optHtml(q, j, ans){
+  let cls = 'opt';
+  if (ans){
+    cls += ' locked';
+    if (j === q.c) cls += ' reveal-ok';
+    else if (j === ans.chosen) cls += ' chosen-bad';
+    else cls += ' dim';
+  }
+  return '<button type="button" class="' + cls + '" data-j="' + j + '">' +
+    '<span class="ltr">' + LETTERS[j] + '</span><span>' + esc(q.o[j]) + '</span></button>';
+}
+function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function cardHtml(s, q, num, total){
+  const ans = state.answers[s.id + '|' + q.q];
+  const opts = q.o.map((_, j) => optHtml(q, j, ans)).join('');
+  return '<div class="card qcard" data-key="' + esc(s.id + '|' + q.q) + '">' +
+    '<div class="meta"><span class="tag">' + esc(s.title) + '</span>' +
+    '<span class="count">سؤال ' + num + ' من ' + total + '</span></div>' +
+    '<div class="qtext">' + esc(q.q) + '</div>' +
+    '<div class="opts">' + opts + '</div>' +
+    '<div class="feedback"></div></div>';
+}
+function feedbackHtml(q, ans){
+  const ok = ans.chosen === q.c;
+  return '<b class="head">' + (ok ? 'إجابة صحيحة' : 'إجابة غلط') + '</b>' +
+    '<span class="ans">الإجابة الصحيحة: <i>' + LETTERS[q.c] + ') ' + esc(q.o[q.c]) + '</i></span>' +
+    '<span class="why">' + esc(q.e) + '</span>';
+}
+function bind(card, q){
+  const sId = card.dataset.key.split('|')[0];
+  const ans = state.answers[card.dataset.key];
+  const fb = card.querySelector('.feedback');
+  card.querySelectorAll('.opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (state.answers[card.dataset.key]) return;
+      state.answers[card.dataset.key] = {chosen: Number(btn.dataset.j)};
+      save();
+      repaintCard(card, q);
+      paintScore();
+    });
+  });
+  if (ans){
+    fb.className = 'feedback show ' + (ans.chosen === q.c ? 'ok' : 'bad');
+    fb.innerHTML = feedbackHtml(q, ans);
+  }
+}
+function repaintCard(card, q){
+  const ans = state.answers[card.dataset.key];
+  card.querySelectorAll('.opt').forEach((btn, j) => {
+    let cls = 'opt';
+    if (ans){
+      cls += ' locked';
+      if (j === q.c) cls += ' reveal-ok';
+      else if (j === ans.chosen) cls += ' chosen-bad';
+      else cls += ' dim';
+    }
+    btn.className = cls;
+  });
+  const fb = card.querySelector('.feedback');
+  if (ans){ fb.className = 'feedback show ' + (ans.chosen === q.c ? 'ok' : 'bad'); fb.innerHTML = feedbackHtml(q, ans); }
+}
+function render(){
+  const set = currentSet();
+  const total = totalOf(set);
+  const host = $('host');
+  if (!total){ host.innerHTML = '<div class="card"><div class="empty">مفيش أسئلة في القسم ده.</div></div>'; paintScore(); return; }
+  let html = '', num = 0;
+  set.forEach(g => {
+    html += '<div class="sechead"><h2>' + esc(g.s.title) + '</h2><span>' + esc(g.s.src) + ' — ' + g.qs.length + ' سؤال</span></div>';
+    html += '<div class="cards">';
+    g.qs.forEach(q => { num++; html += cardHtml(g.s, q, num, total); });
+    html += '</div>';
+  });
+  host.innerHTML = html;
+  let idx = 0;
+  const flat = [];
+  set.forEach(g => g.qs.forEach(q => flat.push({s: g.s, q})));
+  host.querySelectorAll('.qcard').forEach(card => { bind(card, flat[idx].q); idx++; });
+  paintScore();
+}
+function paintScore(){
+  const flat = allQuestions();
+  let ok = 0, bad = 0;
+  flat.forEach(({s, q}) => {
+    const a = state.answers[s.id + '|' + q.q];
+    if (!a) return;
+    if (a.chosen === q.c) ok++; else bad++;
+  });
+  const tot = flat.length, done = ok + bad;
+  $('sOk').textContent = ok; $('sBad').textContent = bad;
+  $('sTot').textContent = tot; $('sLeft').textContent = tot - done;
+  $('bar').style.width = (tot ? (done / tot * 100) : 0) + '%';
+}
+function save(){
+  try { localStorage.setItem('cse211-final-quiz', JSON.stringify(state.answers)); } catch (e) {}
+}
+function load(){
+  try {
+    const raw = localStorage.getItem('cse211-final-quiz');
+    if (raw) state.answers = JSON.parse(raw) || {};
+  } catch (e) { state.answers = {}; }
+}
+function buildFilter(){
+  const sel = $('fSec');
+  let html = '<option value="all">كل الأقسام (' + allQuestions().length + ' سؤال)</option>';
+  DATA.forEach(s => { html += '<option value="' + s.id + '">' + esc(s.title) + ' (' + s.n + ')</option>'; });
+  sel.innerHTML = html;
+  sel.addEventListener('change', e => { state.sec = e.target.value; render(); window.scrollTo(0, 0); });
+}
+$('btnShuffle').addEventListener('click', () => {
+  state.shuffle = !state.shuffle;
+  $('btnShuffle').textContent = state.shuffle ? 'ترتيب أصلي' : 'ترتيب عشوائي';
+  render(); window.scrollTo(0, 0);
+});
+$('btnReset').addEventListener('click', () => {
+  if (!confirm('تحب تمسح كل الإجابات وتبدأ من جديد؟')) return;
+  state.answers = {}; save(); render();
+});
+load();
+buildFilter();
+render();
+</script>
+</body>
+</html>
